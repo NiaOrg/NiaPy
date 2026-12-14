@@ -135,7 +135,7 @@ class Task:
             x (numpy.ndarray): Solution to evaluate.
 
         Returns:
-            float: Fitness/function values of solution.
+            float: Fitness/function values of solution. Infinity (the worst fitness) if the problem returned NaN.
 
         """
         if self.stopping_condition():
@@ -143,6 +143,9 @@ class Task:
 
         self.evals += 1
         x_f = self.problem.evaluate(x) * self.optimization_type.value
+        if np.isnan(x_f):
+            # NaN can't be ordered, so algorithms couldn't find the best solution in a population with one.
+            x_f = np.inf
 
         if x_f < self.x_f * self.optimization_type.value:
             self.x_f = x_f * self.optimization_type.value
