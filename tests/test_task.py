@@ -4,8 +4,9 @@ from unittest import TestCase
 import numpy as np
 from numpy.random import default_rng
 
+from niapy.algorithms.basic import ParticleSwarmAlgorithm
 from niapy.problems import Problem
-from niapy.task import Task
+from niapy.task import OptimizationType, Task
 from niapy.util.array import full_array
 
 
@@ -15,6 +16,18 @@ class MyProblem(Problem):
 
     def _evaluate(self, x):
         return np.sum(x ** 2)
+
+
+class NanOnce(Problem):
+    """Sphere function that returns NaN for the first evaluation."""
+
+    def __init__(self):
+        super().__init__(2, -5, 5)
+        self.calls = 0
+
+    def _evaluate(self, x):
+        self.calls += 1
+        return np.nan if self.calls == 1 else np.sum(x ** 2)
 
 
 class TaskTestCase(TestCase):
@@ -88,6 +101,18 @@ class TaskTestCase(TestCase):
         for i in range(self.nFES):
             self.assertAlmostEqual(self.task.eval(x), self.D, msg='Error at %s iteration!!!' % i)
         self.assertTrue(self.task.stopping_condition())
+
+    def test_eval_nan_is_worst(self):
+        for optimization_type in OptimizationType:
+            with self.subTest(optimization_type=optimization_type):
+                task = Task(problem=NanOnce(), max_evals=10, optimization_type=optimization_type)
+                self.assertEqual(np.inf, task.eval(np.ones(2)))
+                self.assertEqual(2.0 * optimization_type.value, task.eval(np.ones(2)))
+
+    def test_run_with_nan_in_initial_population(self):
+        task = Task(problem=NanOnce(), max_evals=200)
+        x, fitness = ParticleSwarmAlgorithm(seed=0).run(task)
+        self.assertEqual(np.sum(x ** 2), fitness)
 
     def test_eval_over_max_evals(self):
         x = np.ones(self.D)
