@@ -2,11 +2,13 @@
 
 """Implementation of Runner utility class."""
 
+import copy
 import datetime
 import logging
 import os
 
 import pandas as pd
+from numpy.random import SeedSequence, default_rng
 
 from niapy.algorithms.algorithm import Algorithm
 from niapy.task import Task
@@ -115,7 +117,7 @@ class Runner:
             if verbose:
                 logger.info("Running %s...", alg_name)
 
-            for problem in self.problems:
+            for problem_index, problem in enumerate(self.problems):
                 if not isinstance(problem, "".__class__):
                     problem_name = str(type(problem).__name__)
                 else:
@@ -125,13 +127,25 @@ class Runner:
                     logger.info("Running %s algorithm on %s problem...", alg_name, problem_name)
 
                 self.results[alg_name][problem_name] = []
-                for _ in range(self.runs):
+                for run_index in range(self.runs):
                     if isinstance(alg, Algorithm):
-                        algorithm = alg
+                        algorithm = copy.deepcopy(alg)
+                        algorithm.exception = None
+                        algorithm.callbacks.set_algorithm(algorithm)
+                        base_seed = getattr(alg, 'seed', None)
                     else:
                         algorithm = get_algorithm(alg)
+                        base_seed = getattr(algorithm, 'seed', None)
+                    if base_seed is None:
+                        algorithm.rng = default_rng()
+                    else:
+                        child_seed = SeedSequence([base_seed, problem_index, run_index]).generate_state(1)[0]
+                        algorithm.rng = default_rng(child_seed)
                     task = self.task_factory(problem)
-                    self.results[alg_name][problem_name].append(algorithm.run(task))
+                    result = algorithm.run(task)
+                    if algorithm.bad_run():
+                        raise algorithm.exception
+                    self.results[alg_name][problem_name].append(result)
             if verbose:
                 logger.info("---------------------------------------------------")
         if export == "dataframe":
@@ -141,5 +155,5 @@ class Runner:
         elif export == "excel":
             self.__export_to_xlsx()
         else:
-            raise TypeError("Passed export type %s is not supported!", export)
+            raise TypeError('Passed export type %s is not supported! Supported types are: dataframe, json, excel.' % export)
         return self.results

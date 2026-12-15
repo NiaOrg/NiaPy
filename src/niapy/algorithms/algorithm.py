@@ -104,6 +104,7 @@ class Algorithm:
         self.individual_type = individual_type
         self.callbacks = callbacks if isinstance(callbacks, CallbackList) else CallbackList(callbacks)
         self.callbacks.set_algorithm(self)
+        self.seed = seed
         self.rng = default_rng(seed)
         self.exception = None
 
@@ -316,7 +317,7 @@ class Algorithm:
                 task.next_iter()
             self.callbacks.after_run()
             return xb, fxb * task.optimization_type.value
-        except BaseException as e:
+        except Exception as e:
             if threading.current_thread() is threading.main_thread() and multiprocessing.current_process().name == 'MainProcess':
                 raise e
             self.exception = e
