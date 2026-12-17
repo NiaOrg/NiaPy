@@ -3,6 +3,7 @@ import threading
 from unittest import TestCase
 
 import numpy as np
+from numpy.random import SeedSequence, default_rng
 
 from niapy.algorithms.algorithm import Algorithm
 from niapy.task import Task
@@ -73,3 +74,41 @@ class RunnerIsolationTestCase(TestCase):
             runner.run(export='pandas')
         self.assertIn('pandas', str(ctx.exception))
         self.assertIn('dataframe', str(ctx.exception))
+
+
+class RunnerSeedKindsTestCase(TestCase):
+    def _run_cell(self, seed):
+        template = get_algorithm('DifferentialEvolution', population_size=10, seed=seed)
+        results = Runner(2, 50, 2, [template], ['sphere']).run()
+        cell = results['DifferentialEvolution']['sphere']
+        self.assertEqual(len(cell), 2)
+        self.assertTrue(all(entry[0] is not None for entry in cell))
+        return cell
+
+    def _assert_cells_equal(self, first, second):
+        for (xb1, f1), (xb2, f2) in zip(first, second):
+            self.assertTrue(np.array_equal(xb1, xb2))
+            self.assertAlmostEqual(f1, f2)
+
+    def test_generator_seed_runs(self):
+        self._run_cell(default_rng(123))
+
+    def test_seed_sequence_seed_runs(self):
+        self._run_cell(SeedSequence(123))
+
+    def test_int_and_none_seeds_run(self):
+        self._run_cell(123)
+        self._run_cell(None)
+
+    def test_generator_seed_reproducible(self):
+        self._assert_cells_equal(self._run_cell(default_rng(123)), self._run_cell(default_rng(123)))
+
+    def test_seed_sequence_seed_reproducible(self):
+        self._assert_cells_equal(self._run_cell(SeedSequence(123)), self._run_cell(SeedSequence(123)))
+
+    def test_template_generator_not_mutated(self):
+        user_rng = default_rng(123)
+        before = user_rng.bit_generator.state
+        template = get_algorithm('DifferentialEvolution', population_size=10, seed=user_rng)
+        Runner(2, 50, 2, [template], ['sphere']).run()
+        self.assertEqual(user_rng.bit_generator.state, before)

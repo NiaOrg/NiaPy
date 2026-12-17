@@ -93,7 +93,7 @@ class Algorithm:
                 Population initialization function.
             individual_type (Optional[Type[Individual]]): Individual type used in population, default is Numpy array.
             callbacks (Optional[Union[list[Callback], CallbackList]]): List of callbacks to apply before and after each iteration.
-            seed (Optional[int]): Starting seed for random generator.
+            seed (Optional[Union[int, numpy.random.Generator, numpy.random.SeedSequence]]): Starting seed for random generator.
 
         See Also:
             * :func:`niapy.algorithms.Algorithm.set_parameters`
