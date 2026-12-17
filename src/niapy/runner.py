@@ -2,11 +2,14 @@
 
 """Implementation of Runner utility class."""
 
+import copy
 import datetime
 import logging
 import os
 
+import numpy as np
 import pandas as pd
+from numpy.random import Generator, SeedSequence, default_rng
 
 from niapy.algorithms.algorithm import Algorithm
 from niapy.task import Task
@@ -17,6 +20,43 @@ logger = logging.getLogger('niapy.runner.Runner')
 logger.setLevel('INFO')
 
 __all__ = ["Runner"]
+
+
+def _derive_run_rng(base_seed, seed_rng, problem_index, run_index):
+    r"""
+    Create the random generator for one benchmark repeat.
+
+    Args:
+        base_seed: Seed stored on the algorithm template. May be `None`, an integer,
+            a sequence of integers, a `numpy.random.SeedSequence` or a `numpy.random.Generator`.
+        seed_rng (Optional[numpy.random.Generator]): Private copy of the template generator,
+            used only to draw seed material when `base_seed` is a `Generator`.
+        problem_index (int): Index of the problem within this run.
+        run_index (int): Index of the repeat within the problem.
+
+    Returns
+    -------
+        numpy.random.Generator: Generator dedicated to a single repeat.
+
+    """
+    if base_seed is None:
+        return default_rng()
+    if isinstance(base_seed, SeedSequence):
+        return default_rng(SeedSequence(
+            base_seed.entropy,
+            spawn_key=base_seed.spawn_key + (problem_index, run_index),
+            pool_size=base_seed.pool_size,
+        ))
+    if isinstance(base_seed, Generator):
+        if not isinstance(seed_rng, Generator):
+            seed_rng = default_rng()
+        ints = seed_rng.integers(0, 2 ** 32, size=4)
+        return default_rng(SeedSequence([*ints, problem_index, run_index]).generate_state(1)[0])
+    if isinstance(base_seed, (int, np.integer)):
+        child_seed = SeedSequence([int(base_seed), problem_index, run_index]).generate_state(1)[0]
+        return default_rng(child_seed)
+    child_seed = SeedSequence([*base_seed, problem_index, run_index]).generate_state(1)[0]
+    return default_rng(child_seed)
 
 
 class Runner:
@@ -115,7 +155,7 @@ class Runner:
             if verbose:
                 logger.info("Running %s...", alg_name)
 
-            for problem in self.problems:
+            for problem_index, problem in enumerate(self.problems):
                 if not isinstance(problem, "".__class__):
                     problem_name = str(type(problem).__name__)
                 else:
@@ -125,13 +165,23 @@ class Runner:
                     logger.info("Running %s algorithm on %s problem...", alg_name, problem_name)
 
                 self.results[alg_name][problem_name] = []
-                for _ in range(self.runs):
+                for run_index in range(self.runs):
                     if isinstance(alg, Algorithm):
-                        algorithm = alg
+                        algorithm = copy.deepcopy(alg, {id(alg.exception): None})
+                        algorithm.exception = None
+                        algorithm.callbacks.set_algorithm(algorithm)
+                        base_seed = getattr(alg, 'seed', None)
+                        seed_rng = algorithm.rng
                     else:
                         algorithm = get_algorithm(alg)
+                        base_seed = getattr(algorithm, 'seed', None)
+                        seed_rng = None
+                    algorithm.rng = _derive_run_rng(base_seed, seed_rng, problem_index, run_index)
                     task = self.task_factory(problem)
-                    self.results[alg_name][problem_name].append(algorithm.run(task))
+                    result = algorithm.run(task)
+                    if algorithm.bad_run():
+                        raise algorithm.exception
+                    self.results[alg_name][problem_name].append(result)
             if verbose:
                 logger.info("---------------------------------------------------")
         if export == "dataframe":
@@ -141,5 +191,5 @@ class Runner:
         elif export == "excel":
             self.__export_to_xlsx()
         else:
-            raise TypeError("Passed export type %s is not supported!", export)
+            raise TypeError('Passed export type %s is not supported! Supported types are: dataframe, json, excel.' % export)
         return self.results

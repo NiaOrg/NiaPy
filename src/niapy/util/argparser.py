@@ -23,6 +23,15 @@ def _get_problem_names():
     return problems.__all__
 
 
+def _max_limit(value):
+    if isinstance(value, (int, float)):
+        return value
+    text = str(value).lower()
+    if text in ('inf', '+inf', 'infinity', '+infinity'):
+        return np.inf
+    return int(value)
+
+
 def _optimization_type(x):
     r"""Get OptimizationType from string.
 
@@ -82,8 +91,8 @@ def get_argparser():
     parser.add_argument('-a', '--algorithm', dest='algo', default='jDE', type=str)
     parser.add_argument('-p', '--problem', dest='problem', nargs='*', default=problem_names[0], choices=problem_names, type=str)
     parser.add_argument('-d', '--dimension', dest='dimension', default=10, type=int)
-    parser.add_argument('--max-evals', dest='max_evals', default=np.inf, type=int)
-    parser.add_argument('--max-iters', dest='max_iters', default=np.inf, type=int)
+    parser.add_argument('--max-evals', dest='max_evals', default=np.inf, type=_max_limit)
+    parser.add_argument('--max-iters', dest='max_iters', default=np.inf, type=_max_limit)
     parser.add_argument('-n', '--population-size', dest='population_size', default=43, type=int)
     parser.add_argument('-r', '--run-type', dest='run_type', choices=['', 'log', 'plot'], default='', type=str)
     parser.add_argument('--seed', dest='seed', nargs='+', default=[None], type=int)

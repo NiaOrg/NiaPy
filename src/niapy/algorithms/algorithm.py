@@ -93,7 +93,7 @@ class Algorithm:
                 Population initialization function.
             individual_type (Optional[Type[Individual]]): Individual type used in population, default is Numpy array.
             callbacks (Optional[Union[list[Callback], CallbackList]]): List of callbacks to apply before and after each iteration.
-            seed (Optional[int]): Starting seed for random generator.
+            seed (Optional[Union[int, numpy.random.Generator, numpy.random.SeedSequence]]): Starting seed for random generator.
 
         See Also:
             * :func:`niapy.algorithms.Algorithm.set_parameters`
@@ -104,6 +104,7 @@ class Algorithm:
         self.individual_type = individual_type
         self.callbacks = callbacks if isinstance(callbacks, CallbackList) else CallbackList(callbacks)
         self.callbacks.set_algorithm(self)
+        self.seed = seed
         self.rng = default_rng(seed)
         self.exception = None
 
@@ -316,7 +317,7 @@ class Algorithm:
                 task.next_iter()
             self.callbacks.after_run()
             return xb, fxb * task.optimization_type.value
-        except BaseException as e:
+        except Exception as e:
             if threading.current_thread() is threading.main_thread() and multiprocessing.current_process().name == 'MainProcess':
                 raise e
             self.exception = e

@@ -33,7 +33,12 @@ def get_algorithm(name, *args, **kwargs):
         KeyError: If an invalid name is provided.
 
     """
-    algorithm = _algorithm_options().pop(name)
+    options = _algorithm_options()
+    lookup = {key.lower(): key for key in options}
+    try:
+        algorithm = options[lookup[name.lower()]]
+    except KeyError:
+        raise KeyError('Algorithm %s not found! Available algorithms are: %s.' % (name, sorted(options)))
     return algorithm(*args, **kwargs)
 
 
@@ -166,7 +171,9 @@ def _algorithm_options():
         "DynNpMultiStrategyDifferentialEvolutionMTS": modified_algorithms.DynNpMultiStrategyDifferentialEvolutionMTS,
         "DynNpMultiStrategyDifferentialEvolutionMTSv1": modified_algorithms.DynNpMultiStrategyDifferentialEvolutionMTSv1,
         "SelfAdaptiveDifferentialEvolution": modified_algorithms.SelfAdaptiveDifferentialEvolution,
+        "jDE": modified_algorithms.SelfAdaptiveDifferentialEvolution,
         "MultiStrategySelfAdaptiveDifferentialEvolution": modified_algorithms.MultiStrategySelfAdaptiveDifferentialEvolution,
+        "MsjDE": modified_algorithms.MultiStrategySelfAdaptiveDifferentialEvolution,
         "SuccessHistoryAdaptiveDifferentialEvolution": modified_algorithms.SuccessHistoryAdaptiveDifferentialEvolution,
         "LpsrSuccessHistoryAdaptiveDifferentialEvolution": modified_algorithms.LpsrSuccessHistoryAdaptiveDifferentialEvolution,
         "MultiPopulationDifferentialEvolution": modified_algorithms.MultiPopulationDifferentialEvolution,
