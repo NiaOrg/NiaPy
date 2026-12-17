@@ -1,6 +1,18 @@
 # Changelog
 
 <!-- insertion marker -->
+## [2.8.0](https://github.com/NiaOrg/NiaPy/releases/tag/2.8.0) - 2026-12-17
+
+<small>[Compare with v2.7.1](https://github.com/NiaOrg/NiaPy/compare/v2.7.1...2.8.0)</small>
+
+### Added
+
+- Add Multi-population based Differential Evolution (MDE) algorithm ([0971698](https://github.com/NiaOrg/NiaPy/commit/09716989148f00affd211c43579ea722ef4a0a29) by aekarkinli). Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+### Fixed
+
+- fix(runner,factory,cli): isolate per-run state, surface failures, and clarify errors (#774) ([b7b9931](https://github.com/NiaOrg/NiaPy/commit/b7b9931b3f1d9aeaa4a53111d0e25fd7ab18f5b4) by Grega Vrbančič). Co-authored-by: Copilot Autofix powered by AI <175728472+Copilot@users.noreply.github.com>
+
 ## [v2.7.1](https://github.com/NiaOrg/NiaPy/releases/tag/v2.7.1) - 2026-08-17
 
 <small>[Compare with v2.7.0](https://github.com/NiaOrg/NiaPy/compare/v2.7.0...v2.7.1)</small>

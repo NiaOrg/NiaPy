@@ -5,11 +5,35 @@ Changelog
 
    <!-- insertion marker -->
 
+`2.8.0 <https://github.com/NiaOrg/NiaPy/releases/tag/2.8.0>`__ - 2026-12-17
+---------------------------------------------------------------------------
+
+\ `Compare with
+v2.7.1 <https://github.com/NiaOrg/NiaPy/compare/v2.7.1...2.8.0>`__\ 
+
+Added
+~~~~~
+
+- Add Multi-population based Differential Evolution (MDE) algorithm
+  (`0971698 <https://github.com/NiaOrg/NiaPy/commit/09716989148f00affd211c43579ea722ef4a0a29>`__
+  by aekarkinli). Co-Authored-By: Claude Opus 5.5 noreply@anthropic.com
+
+Fixed
+~~~~~
+
+- fix(runner,factory,cli): isolate per-run state, surface failures, and
+  clarify errors (#774)
+  (`b7b9931 <https://github.com/NiaOrg/NiaPy/commit/b7b9931b3f1d9aeaa4a53111d0e25fd7ab18f5b4>`__
+  by Grega Vrbančič). Co-authored-by: Copilot Autofix powered by AI
+  175728472+Copilot@users.noreply.github.com
+
 `v2.7.1 <https://github.com/NiaOrg/NiaPy/releases/tag/v2.7.1>`__ - 2026-08-17
 -----------------------------------------------------------------------------
 
 \ `Compare with
 v2.7.0 <https://github.com/NiaOrg/NiaPy/compare/v2.7.0...v2.7.1>`__\ 
+
+.. _added-1:
 
 Added
 ~~~~~
@@ -17,6 +41,8 @@ Added
 - Add Anarchic Society Optimization (ASO) algorithm
   (`3cf20a5 <https://github.com/NiaOrg/NiaPy/commit/3cf20a57954178a2b9c5cf057aa572ae94f7abef>`__
   by zhukovamaria).
+
+.. _fixed-1:
 
 Fixed
 ~~~~~
@@ -56,7 +82,7 @@ Removed
 \ `Compare with
 v2.6.1 <https://github.com/NiaOrg/NiaPy/compare/v2.6.1...v2.7.0>`__\ 
 
-.. _added-1:
+.. _added-2:
 
 Added
 ~~~~~
@@ -65,7 +91,7 @@ Added
   (`d5968ef <https://github.com/NiaOrg/NiaPy/commit/d5968ef239a6b556c8c15a0bc67deb8fa098af1e>`__
   by gunbaz).
 
-.. _fixed-1:
+.. _fixed-2:
 
 Fixed
 ~~~~~
@@ -101,7 +127,7 @@ v2.6.0 <https://github.com/NiaOrg/NiaPy/compare/v2.6.0...v2.6.1>`__\
 \ `Compare with
 v2.5.2 <https://github.com/NiaOrg/NiaPy/compare/v2.5.2...v2.6.0>`__\ 
 
-.. _fixed-2:
+.. _fixed-3:
 
 Fixed
 ~~~~~
@@ -119,7 +145,7 @@ Fixed
 \ `Compare with
 v2.5.1 <https://github.com/NiaOrg/NiaPy/compare/v2.5.1...v2.5.2>`__\ 
 
-.. _fixed-3:
+.. _fixed-4:
 
 Fixed
 ~~~~~
@@ -140,7 +166,7 @@ Fixed
 \ `Compare with
 v2.3.1 <https://github.com/NiaOrg/NiaPy/compare/v2.3.1...v2.5.1>`__\ 
 
-.. _added-2:
+.. _added-3:
 
 Added
 ~~~~~
@@ -149,7 +175,7 @@ Added
   (`362f5a9 <https://github.com/NiaOrg/NiaPy/commit/362f5a933a149f76c1f9c421c44938f97c162e54>`__
   by Grega).
 
-.. _fixed-4:
+.. _fixed-5:
 
 Fixed
 ~~~~~
@@ -170,7 +196,7 @@ Fixed
 \ `Compare with
 v2.3.0 <https://github.com/NiaOrg/NiaPy/compare/v2.3.0...v2.3.1>`__\ 
 
-.. _fixed-5:
+.. _fixed-6:
 
 Fixed
 ~~~~~
@@ -191,7 +217,7 @@ v2.2.0 <https://github.com/NiaOrg/NiaPy/compare/v2.2.0...v2.3.0>`__\
 \ `Compare with
 2.1.0 <https://github.com/NiaOrg/NiaPy/compare/2.1.0...v2.2.0>`__\ 
 
-.. _added-3:
+.. _added-4:
 
 Added
 ~~~~~
@@ -209,13 +235,15 @@ Removed
   (`d783f69 <https://github.com/NiaOrg/NiaPy/commit/d783f69f6049c9baa6dc79189c47e1ac16d96a75>`__
   by zStupan).
 
+.. _section-1:
+
 `2.1.0 <https://github.com/NiaOrg/NiaPy/releases/tag/2.1.0>`__ - 2023-12-19
 ---------------------------------------------------------------------------
 
 \ `Compare with
 2.0.5 <https://github.com/NiaOrg/NiaPy/compare/2.0.5...2.1.0>`__\ 
 
-.. _added-4:
+.. _added-5:
 
 Added
 ~~~~~
@@ -238,7 +266,7 @@ Added
   (`cc08dac <https://github.com/NiaOrg/NiaPy/commit/cc08dac1163f96bb6ee2ed394a333ebe730b2582>`__
   by zStupan).
 
-.. _fixed-6:
+.. _fixed-7:
 
 Fixed
 ~~~~~
@@ -265,7 +293,7 @@ Removed
   (`90a15ed <https://github.com/NiaOrg/NiaPy/commit/90a15ed1b9cb85c399616370d9f76f182ef59f43>`__
   by zStupan).
 
-.. _section-1:
+.. _section-2:
 
 `2.0.5 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.5>`__ - 2023-03-26
 ---------------------------------------------------------------------------
@@ -273,7 +301,7 @@ Removed
 \ `Compare with
 2.0.4 <https://github.com/NiaOrg/NiaPy/compare/2.0.4...2.0.5>`__\ 
 
-.. _fixed-7:
+.. _fixed-8:
 
 Fixed
 ~~~~~
@@ -282,7 +310,7 @@ Fixed
   (`45d0e5f <https://github.com/NiaOrg/NiaPy/commit/45d0e5ff3f0d327b21d35704af49b76370bc5da2>`__
   by zStupan).
 
-.. _section-2:
+.. _section-3:
 
 `2.0.4 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.4>`__ - 2022-11-20
 ---------------------------------------------------------------------------
@@ -290,7 +318,7 @@ Fixed
 \ `Compare with
 2.0.3 <https://github.com/NiaOrg/NiaPy/compare/2.0.3...2.0.4>`__\ 
 
-.. _fixed-8:
+.. _fixed-9:
 
 Fixed
 ~~~~~
@@ -299,7 +327,7 @@ Fixed
   (`51d46b2 <https://github.com/NiaOrg/NiaPy/commit/51d46b22dbda926b8d69e8dbfedd8f3099db1d44>`__
   by zStupan).
 
-.. _section-3:
+.. _section-4:
 
 `2.0.3 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.3>`__ - 2022-09-03
 ---------------------------------------------------------------------------
@@ -307,7 +335,7 @@ Fixed
 \ `Compare with
 2.0.2 <https://github.com/NiaOrg/NiaPy/compare/2.0.2...2.0.3>`__\ 
 
-.. _fixed-9:
+.. _fixed-10:
 
 Fixed
 ~~~~~
@@ -322,7 +350,7 @@ Fixed
   (`e6e5a4a <https://github.com/NiaOrg/NiaPy/commit/e6e5a4a37af903e081e7598718e4923b94886b0b>`__
   by Ales).
 
-.. _section-4:
+.. _section-5:
 
 `2.0.2 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.2>`__ - 2022-05-22
 ---------------------------------------------------------------------------
@@ -330,7 +358,7 @@ Fixed
 \ `Compare with
 2.0.1 <https://github.com/NiaOrg/NiaPy/compare/2.0.1...2.0.2>`__\ 
 
-.. _added-5:
+.. _added-6:
 
 Added
 ~~~~~
@@ -339,7 +367,7 @@ Added
   (`9a392f6 <https://github.com/NiaOrg/NiaPy/commit/9a392f60431ffa8069bc981257e1178627fbf315>`__
   by zStupan).
 
-.. _fixed-10:
+.. _fixed-11:
 
 Fixed
 ~~~~~
@@ -348,7 +376,7 @@ Fixed
   (`c8acca8 <https://github.com/NiaOrg/NiaPy/commit/c8acca835654449c08240416bb04cc075f883a28>`__
   by zStupan).
 
-.. _section-5:
+.. _section-6:
 
 `2.0.1 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.1>`__ - 2022-03-05
 ---------------------------------------------------------------------------
@@ -356,7 +384,7 @@ Fixed
 \ `Compare with
 2.0.0 <https://github.com/NiaOrg/NiaPy/compare/2.0.0...2.0.1>`__\ 
 
-.. _added-6:
+.. _added-7:
 
 Added
 ~~~~~
@@ -375,7 +403,7 @@ Added
   (`906db6c <https://github.com/NiaOrg/NiaPy/commit/906db6cbd082ebb3b4ac8f96e969914fba1860da>`__
   by Grega Vrbančič).
 
-.. _fixed-11:
+.. _fixed-12:
 
 Fixed
 ~~~~~
@@ -414,7 +442,7 @@ Fixed
   (`3698516 <https://github.com/NiaOrg/NiaPy/commit/3698516f1c46fc0e64e535ef5e87fce2f17e1351>`__
   by Francisco J. Solis).
 
-.. _section-6:
+.. _section-7:
 
 `2.0.0 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.0>`__ - 2021-12-27
 ---------------------------------------------------------------------------
@@ -422,7 +450,7 @@ Fixed
 \ `Compare with
 1.0.1 <https://github.com/NiaOrg/NiaPy/compare/1.0.1...2.0.0>`__\ 
 
-.. _added-7:
+.. _added-8:
 
 Added
 ~~~~~
@@ -1081,7 +1109,7 @@ Added
   (`3c55ba9 <https://github.com/NiaOrg/NiaPy/commit/3c55ba9f6cf7fda8c87127aab92fafd2dba591b6>`__
   by rhododendrom).
 
-.. _fixed-12:
+.. _fixed-13:
 
 Fixed
 ~~~~~
@@ -1481,7 +1509,7 @@ Removed
   (`f3f82df <https://github.com/NiaOrg/NiaPy/commit/f3f82df4e4f8def79a5c2ceb48ec0869aa7efb62>`__
   by Klemen).
 
-.. _section-7:
+.. _section-8:
 
 `1.0.1 <https://github.com/NiaOrg/NiaPy/releases/tag/1.0.1>`__ - 2018-03-21
 ---------------------------------------------------------------------------
@@ -1489,7 +1517,7 @@ Removed
 \ `Compare with
 1.0.0 <https://github.com/NiaOrg/NiaPy/compare/1.0.0...1.0.1>`__\ 
 
-.. _added-8:
+.. _added-9:
 
 Added
 ~~~~~
@@ -1499,7 +1527,7 @@ Added
   (`35046d3 <https://github.com/NiaOrg/NiaPy/commit/35046d37cff92e213c08e6bc678a0eb2e5246792>`__
   by GregaVrbancic).
 
-.. _fixed-13:
+.. _fixed-14:
 
 Fixed
 ~~~~~
@@ -1514,7 +1542,7 @@ Fixed
   (`8e8df85 <https://github.com/NiaOrg/NiaPy/commit/8e8df85c42955fe2ed467fc302ee6c864c73fc25>`__
   by GregaVrbancic).
 
-.. _section-8:
+.. _section-9:
 
 `1.0.0 <https://github.com/NiaOrg/NiaPy/releases/tag/1.0.0>`__ - 2018-02-28
 ---------------------------------------------------------------------------
@@ -1522,7 +1550,7 @@ Fixed
 \ `Compare with first
 commit <https://github.com/NiaOrg/NiaPy/compare/cd5a1ff3e1c9f426fde8b40a625abc654c5434c2...1.0.0>`__\ 
 
-.. _added-9:
+.. _added-10:
 
 Added
 ~~~~~
@@ -1669,7 +1697,7 @@ Added
   (`893a1b9 <https://github.com/NiaOrg/NiaPy/commit/893a1b93348586cd9719d3152856205e2e8f9c0d>`__
   by GregaVrbancic).
 
-.. _fixed-14:
+.. _fixed-15:
 
 Fixed
 ~~~~~
@@ -1831,7 +1859,7 @@ Removed
   (`9ed388b <https://github.com/NiaOrg/NiaPy/commit/9ed388b82ff17da0646997c5983fa2cbe3864fd0>`__
   by GregaVrbancic).
 
-.. _section-9:
+.. _section-10:
 
 `2.7.0 <https://github.com/NiaOrg/NiaPy/releases/tag/2.7.0>`__ - 2026-02-06
 ---------------------------------------------------------------------------
@@ -1839,7 +1867,7 @@ Removed
 \ `Compare with
 v2.6.1 <https://github.com/NiaOrg/NiaPy/compare/v2.6.1...2.7.0>`__\ 
 
-.. _added-10:
+.. _added-11:
 
 Added
 ~~~~~
@@ -1848,7 +1876,7 @@ Added
   (`d5968ef <https://github.com/NiaOrg/NiaPy/commit/d5968ef239a6b556c8c15a0bc67deb8fa098af1e>`__
   by gunbaz).
 
-.. _fixed-15:
+.. _fixed-16:
 
 Fixed
 ~~~~~
@@ -1888,7 +1916,7 @@ v2.6.0 <https://github.com/NiaOrg/NiaPy/compare/v2.6.0...v2.6.1>`__\
 \ `Compare with
 v2.5.2 <https://github.com/NiaOrg/NiaPy/compare/v2.5.2...v2.6.0>`__\ 
 
-.. _fixed-16:
+.. _fixed-17:
 
 Fixed
 ~~~~~
@@ -1908,7 +1936,7 @@ Fixed
 \ `Compare with
 v2.5.1 <https://github.com/NiaOrg/NiaPy/compare/v2.5.1...v2.5.2>`__\ 
 
-.. _fixed-17:
+.. _fixed-18:
 
 Fixed
 ~~~~~
@@ -1931,7 +1959,7 @@ Fixed
 \ `Compare with
 v2.3.1 <https://github.com/NiaOrg/NiaPy/compare/v2.3.1...v2.5.1>`__\ 
 
-.. _added-11:
+.. _added-12:
 
 Added
 ~~~~~
@@ -1940,7 +1968,7 @@ Added
   (`362f5a9 <https://github.com/NiaOrg/NiaPy/commit/362f5a933a149f76c1f9c421c44938f97c162e54>`__
   by Grega).
 
-.. _fixed-18:
+.. _fixed-19:
 
 Fixed
 ~~~~~
@@ -1963,7 +1991,7 @@ Fixed
 \ `Compare with
 v2.3.0 <https://github.com/NiaOrg/NiaPy/compare/v2.3.0...v2.3.1>`__\ 
 
-.. _fixed-19:
+.. _fixed-20:
 
 Fixed
 ~~~~~
@@ -1988,7 +2016,7 @@ v2.2.0 <https://github.com/NiaOrg/NiaPy/compare/v2.2.0...v2.3.0>`__\
 \ `Compare with
 2.1.0 <https://github.com/NiaOrg/NiaPy/compare/2.1.0...v2.2.0>`__\ 
 
-.. _added-12:
+.. _added-13:
 
 Added
 ~~~~~
@@ -2006,7 +2034,7 @@ Removed
   (`d783f69 <https://github.com/NiaOrg/NiaPy/commit/d783f69f6049c9baa6dc79189c47e1ac16d96a75>`__
   by zStupan).
 
-.. _section-10:
+.. _section-11:
 
 `2.1.0 <https://github.com/NiaOrg/NiaPy/releases/tag/2.1.0>`__ - 2023-12-19
 ---------------------------------------------------------------------------
@@ -2014,7 +2042,7 @@ Removed
 \ `Compare with
 2.0.5 <https://github.com/NiaOrg/NiaPy/compare/2.0.5...2.1.0>`__\ 
 
-.. _added-13:
+.. _added-14:
 
 Added
 ~~~~~
@@ -2037,7 +2065,7 @@ Added
   (`cc08dac <https://github.com/NiaOrg/NiaPy/commit/cc08dac1163f96bb6ee2ed394a333ebe730b2582>`__
   by zStupan).
 
-.. _fixed-20:
+.. _fixed-21:
 
 Fixed
 ~~~~~
@@ -2064,7 +2092,7 @@ Removed
   (`90a15ed <https://github.com/NiaOrg/NiaPy/commit/90a15ed1b9cb85c399616370d9f76f182ef59f43>`__
   by zStupan).
 
-.. _section-11:
+.. _section-12:
 
 `2.0.5 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.5>`__ - 2023-03-26
 ---------------------------------------------------------------------------
@@ -2072,7 +2100,7 @@ Removed
 \ `Compare with
 2.0.4 <https://github.com/NiaOrg/NiaPy/compare/2.0.4...2.0.5>`__\ 
 
-.. _fixed-21:
+.. _fixed-22:
 
 Fixed
 ~~~~~
@@ -2081,7 +2109,7 @@ Fixed
   (`45d0e5f <https://github.com/NiaOrg/NiaPy/commit/45d0e5ff3f0d327b21d35704af49b76370bc5da2>`__
   by zStupan).
 
-.. _section-12:
+.. _section-13:
 
 `2.0.4 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.4>`__ - 2022-11-20
 ---------------------------------------------------------------------------
@@ -2089,7 +2117,7 @@ Fixed
 \ `Compare with
 2.0.3 <https://github.com/NiaOrg/NiaPy/compare/2.0.3...2.0.4>`__\ 
 
-.. _fixed-22:
+.. _fixed-23:
 
 Fixed
 ~~~~~
@@ -2098,7 +2126,7 @@ Fixed
   (`51d46b2 <https://github.com/NiaOrg/NiaPy/commit/51d46b22dbda926b8d69e8dbfedd8f3099db1d44>`__
   by zStupan).
 
-.. _section-13:
+.. _section-14:
 
 `2.0.3 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.3>`__ - 2022-09-03
 ---------------------------------------------------------------------------
@@ -2106,7 +2134,7 @@ Fixed
 \ `Compare with
 2.0.2 <https://github.com/NiaOrg/NiaPy/compare/2.0.2...2.0.3>`__\ 
 
-.. _fixed-23:
+.. _fixed-24:
 
 Fixed
 ~~~~~
@@ -2121,7 +2149,7 @@ Fixed
   (`e6e5a4a <https://github.com/NiaOrg/NiaPy/commit/e6e5a4a37af903e081e7598718e4923b94886b0b>`__
   by Ales).
 
-.. _section-14:
+.. _section-15:
 
 `2.0.2 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.2>`__ - 2022-05-22
 ---------------------------------------------------------------------------
@@ -2129,7 +2157,7 @@ Fixed
 \ `Compare with
 2.0.1 <https://github.com/NiaOrg/NiaPy/compare/2.0.1...2.0.2>`__\ 
 
-.. _added-14:
+.. _added-15:
 
 Added
 ~~~~~
@@ -2138,7 +2166,7 @@ Added
   (`9a392f6 <https://github.com/NiaOrg/NiaPy/commit/9a392f60431ffa8069bc981257e1178627fbf315>`__
   by zStupan).
 
-.. _fixed-24:
+.. _fixed-25:
 
 Fixed
 ~~~~~
@@ -2147,7 +2175,7 @@ Fixed
   (`c8acca8 <https://github.com/NiaOrg/NiaPy/commit/c8acca835654449c08240416bb04cc075f883a28>`__
   by zStupan).
 
-.. _section-15:
+.. _section-16:
 
 `2.0.1 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.1>`__ - 2022-03-05
 ---------------------------------------------------------------------------
@@ -2155,7 +2183,7 @@ Fixed
 \ `Compare with
 2.0.0 <https://github.com/NiaOrg/NiaPy/compare/2.0.0...2.0.1>`__\ 
 
-.. _added-15:
+.. _added-16:
 
 Added
 ~~~~~
@@ -2174,7 +2202,7 @@ Added
   (`906db6c <https://github.com/NiaOrg/NiaPy/commit/906db6cbd082ebb3b4ac8f96e969914fba1860da>`__
   by Grega Vrbančič).
 
-.. _fixed-25:
+.. _fixed-26:
 
 Fixed
 ~~~~~
@@ -2213,7 +2241,7 @@ Fixed
   (`3698516 <https://github.com/NiaOrg/NiaPy/commit/3698516f1c46fc0e64e535ef5e87fce2f17e1351>`__
   by Francisco J. Solis).
 
-.. _section-16:
+.. _section-17:
 
 `2.0.0 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.0>`__ - 2021-12-27
 ---------------------------------------------------------------------------
@@ -2221,7 +2249,7 @@ Fixed
 \ `Compare with
 1.0.1 <https://github.com/NiaOrg/NiaPy/compare/1.0.1...2.0.0>`__\ 
 
-.. _added-16:
+.. _added-17:
 
 Added
 ~~~~~
@@ -2880,7 +2908,7 @@ Added
   (`3c55ba9 <https://github.com/NiaOrg/NiaPy/commit/3c55ba9f6cf7fda8c87127aab92fafd2dba591b6>`__
   by rhododendrom).
 
-.. _fixed-26:
+.. _fixed-27:
 
 Fixed
 ~~~~~
@@ -3282,7 +3310,7 @@ Removed
   (`f3f82df <https://github.com/NiaOrg/NiaPy/commit/f3f82df4e4f8def79a5c2ceb48ec0869aa7efb62>`__
   by Klemen).
 
-.. _section-17:
+.. _section-18:
 
 `1.0.1 <https://github.com/NiaOrg/NiaPy/releases/tag/1.0.1>`__ - 2018-03-21
 ---------------------------------------------------------------------------
@@ -3290,7 +3318,7 @@ Removed
 \ `Compare with
 1.0.0 <https://github.com/NiaOrg/NiaPy/compare/1.0.0...1.0.1>`__\ 
 
-.. _added-17:
+.. _added-18:
 
 Added
 ~~~~~
@@ -3300,7 +3328,7 @@ Added
   (`35046d3 <https://github.com/NiaOrg/NiaPy/commit/35046d37cff92e213c08e6bc678a0eb2e5246792>`__
   by GregaVrbancic).
 
-.. _fixed-27:
+.. _fixed-28:
 
 Fixed
 ~~~~~
@@ -3315,7 +3343,7 @@ Fixed
   (`8e8df85 <https://github.com/NiaOrg/NiaPy/commit/8e8df85c42955fe2ed467fc302ee6c864c73fc25>`__
   by GregaVrbancic).
 
-.. _section-18:
+.. _section-19:
 
 `1.0.0 <https://github.com/NiaOrg/NiaPy/releases/tag/1.0.0>`__ - 2018-02-28
 ---------------------------------------------------------------------------
@@ -3323,7 +3351,7 @@ Fixed
 \ `Compare with first
 commit <https://github.com/NiaOrg/NiaPy/compare/cd5a1ff3e1c9f426fde8b40a625abc654c5434c2...1.0.0>`__\ 
 
-.. _added-18:
+.. _added-19:
 
 Added
 ~~~~~
@@ -3470,7 +3498,7 @@ Added
   (`893a1b9 <https://github.com/NiaOrg/NiaPy/commit/893a1b93348586cd9719d3152856205e2e8f9c0d>`__
   by GregaVrbancic).
 
-.. _fixed-28:
+.. _fixed-29:
 
 Fixed
 ~~~~~
@@ -3632,7 +3660,7 @@ Removed
   (`9ed388b <https://github.com/NiaOrg/NiaPy/commit/9ed388b82ff17da0646997c5983fa2cbe3864fd0>`__
   by GregaVrbancic).
 
-.. _section-19:
+.. _section-20:
 
 `2.6.1 <https://github.com/NiaOrg/NiaPy/releases/tag/2.6.1>`__ - 2025-11-24
 ---------------------------------------------------------------------------
@@ -3648,7 +3676,7 @@ v2.6.0 <https://github.com/NiaOrg/NiaPy/compare/v2.6.0...2.6.1>`__\
 \ `Compare with
 v2.5.2 <https://github.com/NiaOrg/NiaPy/compare/v2.5.2...v2.6.0>`__\ 
 
-.. _fixed-29:
+.. _fixed-30:
 
 Fixed
 ~~~~~
@@ -3668,7 +3696,7 @@ Fixed
 \ `Compare with
 v2.5.1 <https://github.com/NiaOrg/NiaPy/compare/v2.5.1...v2.5.2>`__\ 
 
-.. _fixed-30:
+.. _fixed-31:
 
 Fixed
 ~~~~~
@@ -3691,7 +3719,7 @@ Fixed
 \ `Compare with
 v2.3.1 <https://github.com/NiaOrg/NiaPy/compare/v2.3.1...v2.5.1>`__\ 
 
-.. _added-19:
+.. _added-20:
 
 Added
 ~~~~~
@@ -3700,7 +3728,7 @@ Added
   (`362f5a9 <https://github.com/NiaOrg/NiaPy/commit/362f5a933a149f76c1f9c421c44938f97c162e54>`__
   by Grega).
 
-.. _fixed-31:
+.. _fixed-32:
 
 Fixed
 ~~~~~
@@ -3723,7 +3751,7 @@ Fixed
 \ `Compare with
 v2.3.0 <https://github.com/NiaOrg/NiaPy/compare/v2.3.0...v2.3.1>`__\ 
 
-.. _fixed-32:
+.. _fixed-33:
 
 Fixed
 ~~~~~
@@ -3748,7 +3776,7 @@ v2.2.0 <https://github.com/NiaOrg/NiaPy/compare/v2.2.0...v2.3.0>`__\
 \ `Compare with
 2.1.0 <https://github.com/NiaOrg/NiaPy/compare/2.1.0...v2.2.0>`__\ 
 
-.. _added-20:
+.. _added-21:
 
 Added
 ~~~~~
@@ -3766,7 +3794,7 @@ Removed
   (`d783f69 <https://github.com/NiaOrg/NiaPy/commit/d783f69f6049c9baa6dc79189c47e1ac16d96a75>`__
   by zStupan).
 
-.. _section-20:
+.. _section-21:
 
 `2.1.0 <https://github.com/NiaOrg/NiaPy/releases/tag/2.1.0>`__ - 2023-12-19
 ---------------------------------------------------------------------------
@@ -3774,7 +3802,7 @@ Removed
 \ `Compare with
 2.0.5 <https://github.com/NiaOrg/NiaPy/compare/2.0.5...2.1.0>`__\ 
 
-.. _added-21:
+.. _added-22:
 
 Added
 ~~~~~
@@ -3797,7 +3825,7 @@ Added
   (`cc08dac <https://github.com/NiaOrg/NiaPy/commit/cc08dac1163f96bb6ee2ed394a333ebe730b2582>`__
   by zStupan).
 
-.. _fixed-33:
+.. _fixed-34:
 
 Fixed
 ~~~~~
@@ -3824,7 +3852,7 @@ Removed
   (`90a15ed <https://github.com/NiaOrg/NiaPy/commit/90a15ed1b9cb85c399616370d9f76f182ef59f43>`__
   by zStupan).
 
-.. _section-21:
+.. _section-22:
 
 `2.0.5 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.5>`__ - 2023-03-26
 ---------------------------------------------------------------------------
@@ -3832,7 +3860,7 @@ Removed
 \ `Compare with
 2.0.4 <https://github.com/NiaOrg/NiaPy/compare/2.0.4...2.0.5>`__\ 
 
-.. _fixed-34:
+.. _fixed-35:
 
 Fixed
 ~~~~~
@@ -3841,7 +3869,7 @@ Fixed
   (`45d0e5f <https://github.com/NiaOrg/NiaPy/commit/45d0e5ff3f0d327b21d35704af49b76370bc5da2>`__
   by zStupan).
 
-.. _section-22:
+.. _section-23:
 
 `2.0.4 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.4>`__ - 2022-11-20
 ---------------------------------------------------------------------------
@@ -3849,7 +3877,7 @@ Fixed
 \ `Compare with
 2.0.3 <https://github.com/NiaOrg/NiaPy/compare/2.0.3...2.0.4>`__\ 
 
-.. _fixed-35:
+.. _fixed-36:
 
 Fixed
 ~~~~~
@@ -3858,7 +3886,7 @@ Fixed
   (`51d46b2 <https://github.com/NiaOrg/NiaPy/commit/51d46b22dbda926b8d69e8dbfedd8f3099db1d44>`__
   by zStupan).
 
-.. _section-23:
+.. _section-24:
 
 `2.0.3 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.3>`__ - 2022-09-03
 ---------------------------------------------------------------------------
@@ -3866,7 +3894,7 @@ Fixed
 \ `Compare with
 2.0.2 <https://github.com/NiaOrg/NiaPy/compare/2.0.2...2.0.3>`__\ 
 
-.. _fixed-36:
+.. _fixed-37:
 
 Fixed
 ~~~~~
@@ -3881,7 +3909,7 @@ Fixed
   (`e6e5a4a <https://github.com/NiaOrg/NiaPy/commit/e6e5a4a37af903e081e7598718e4923b94886b0b>`__
   by Ales).
 
-.. _section-24:
+.. _section-25:
 
 `2.0.2 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.2>`__ - 2022-05-22
 ---------------------------------------------------------------------------
@@ -3889,7 +3917,7 @@ Fixed
 \ `Compare with
 2.0.1 <https://github.com/NiaOrg/NiaPy/compare/2.0.1...2.0.2>`__\ 
 
-.. _added-22:
+.. _added-23:
 
 Added
 ~~~~~
@@ -3898,7 +3926,7 @@ Added
   (`9a392f6 <https://github.com/NiaOrg/NiaPy/commit/9a392f60431ffa8069bc981257e1178627fbf315>`__
   by zStupan).
 
-.. _fixed-37:
+.. _fixed-38:
 
 Fixed
 ~~~~~
@@ -3907,7 +3935,7 @@ Fixed
   (`c8acca8 <https://github.com/NiaOrg/NiaPy/commit/c8acca835654449c08240416bb04cc075f883a28>`__
   by zStupan).
 
-.. _section-25:
+.. _section-26:
 
 `2.0.1 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.1>`__ - 2022-03-05
 ---------------------------------------------------------------------------
@@ -3915,7 +3943,7 @@ Fixed
 \ `Compare with
 2.0.0 <https://github.com/NiaOrg/NiaPy/compare/2.0.0...2.0.1>`__\ 
 
-.. _added-23:
+.. _added-24:
 
 Added
 ~~~~~
@@ -3934,7 +3962,7 @@ Added
   (`906db6c <https://github.com/NiaOrg/NiaPy/commit/906db6cbd082ebb3b4ac8f96e969914fba1860da>`__
   by Grega Vrbančič).
 
-.. _fixed-38:
+.. _fixed-39:
 
 Fixed
 ~~~~~
@@ -3973,7 +4001,7 @@ Fixed
   (`3698516 <https://github.com/NiaOrg/NiaPy/commit/3698516f1c46fc0e64e535ef5e87fce2f17e1351>`__
   by Francisco J. Solis).
 
-.. _section-26:
+.. _section-27:
 
 `2.0.0 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.0>`__ - 2021-12-27
 ---------------------------------------------------------------------------
@@ -3981,7 +4009,7 @@ Fixed
 \ `Compare with
 1.0.1 <https://github.com/NiaOrg/NiaPy/compare/1.0.1...2.0.0>`__\ 
 
-.. _added-24:
+.. _added-25:
 
 Added
 ~~~~~
@@ -4640,7 +4668,7 @@ Added
   (`3c55ba9 <https://github.com/NiaOrg/NiaPy/commit/3c55ba9f6cf7fda8c87127aab92fafd2dba591b6>`__
   by rhododendrom).
 
-.. _fixed-39:
+.. _fixed-40:
 
 Fixed
 ~~~~~
@@ -5042,7 +5070,7 @@ Removed
   (`f3f82df <https://github.com/NiaOrg/NiaPy/commit/f3f82df4e4f8def79a5c2ceb48ec0869aa7efb62>`__
   by Klemen).
 
-.. _section-27:
+.. _section-28:
 
 `1.0.1 <https://github.com/NiaOrg/NiaPy/releases/tag/1.0.1>`__ - 2018-03-21
 ---------------------------------------------------------------------------
@@ -5050,7 +5078,7 @@ Removed
 \ `Compare with
 1.0.0 <https://github.com/NiaOrg/NiaPy/compare/1.0.0...1.0.1>`__\ 
 
-.. _added-25:
+.. _added-26:
 
 Added
 ~~~~~
@@ -5060,7 +5088,7 @@ Added
   (`35046d3 <https://github.com/NiaOrg/NiaPy/commit/35046d37cff92e213c08e6bc678a0eb2e5246792>`__
   by GregaVrbancic).
 
-.. _fixed-40:
+.. _fixed-41:
 
 Fixed
 ~~~~~
@@ -5075,7 +5103,7 @@ Fixed
   (`8e8df85 <https://github.com/NiaOrg/NiaPy/commit/8e8df85c42955fe2ed467fc302ee6c864c73fc25>`__
   by GregaVrbancic).
 
-.. _section-28:
+.. _section-29:
 
 `1.0.0 <https://github.com/NiaOrg/NiaPy/releases/tag/1.0.0>`__ - 2018-02-28
 ---------------------------------------------------------------------------
@@ -5083,7 +5111,7 @@ Fixed
 \ `Compare with first
 commit <https://github.com/NiaOrg/NiaPy/compare/cd5a1ff3e1c9f426fde8b40a625abc654c5434c2...1.0.0>`__\ 
 
-.. _added-26:
+.. _added-27:
 
 Added
 ~~~~~
@@ -5230,7 +5258,7 @@ Added
   (`893a1b9 <https://github.com/NiaOrg/NiaPy/commit/893a1b93348586cd9719d3152856205e2e8f9c0d>`__
   by GregaVrbancic).
 
-.. _fixed-41:
+.. _fixed-42:
 
 Fixed
 ~~~~~
@@ -5392,7 +5420,7 @@ Removed
   (`9ed388b <https://github.com/NiaOrg/NiaPy/commit/9ed388b82ff17da0646997c5983fa2cbe3864fd0>`__
   by GregaVrbancic).
 
-.. _section-29:
+.. _section-30:
 
 `2.6.0 <https://github.com/NiaOrg/NiaPy/releases/tag/2.6.0>`__ - 2025-11-21
 ---------------------------------------------------------------------------
@@ -5400,7 +5428,7 @@ Removed
 \ `Compare with
 v2.5.2 <https://github.com/NiaOrg/NiaPy/compare/v2.5.2...2.6.0>`__\ 
 
-.. _fixed-42:
+.. _fixed-43:
 
 Fixed
 ~~~~~
@@ -5420,7 +5448,7 @@ Fixed
 \ `Compare with
 v2.5.1 <https://github.com/NiaOrg/NiaPy/compare/v2.5.1...v2.5.2>`__\ 
 
-.. _fixed-43:
+.. _fixed-44:
 
 Fixed
 ~~~~~
@@ -5443,7 +5471,7 @@ Fixed
 \ `Compare with
 v2.3.1 <https://github.com/NiaOrg/NiaPy/compare/v2.3.1...v2.5.1>`__\ 
 
-.. _added-27:
+.. _added-28:
 
 Added
 ~~~~~
@@ -5452,7 +5480,7 @@ Added
   (`362f5a9 <https://github.com/NiaOrg/NiaPy/commit/362f5a933a149f76c1f9c421c44938f97c162e54>`__
   by Grega).
 
-.. _fixed-44:
+.. _fixed-45:
 
 Fixed
 ~~~~~
@@ -5475,7 +5503,7 @@ Fixed
 \ `Compare with
 v2.3.0 <https://github.com/NiaOrg/NiaPy/compare/v2.3.0...v2.3.1>`__\ 
 
-.. _fixed-45:
+.. _fixed-46:
 
 Fixed
 ~~~~~
@@ -5500,7 +5528,7 @@ v2.2.0 <https://github.com/NiaOrg/NiaPy/compare/v2.2.0...v2.3.0>`__\
 \ `Compare with
 2.1.0 <https://github.com/NiaOrg/NiaPy/compare/2.1.0...v2.2.0>`__\ 
 
-.. _added-28:
+.. _added-29:
 
 Added
 ~~~~~
@@ -5518,7 +5546,7 @@ Removed
   (`d783f69 <https://github.com/NiaOrg/NiaPy/commit/d783f69f6049c9baa6dc79189c47e1ac16d96a75>`__
   by zStupan).
 
-.. _section-30:
+.. _section-31:
 
 `2.1.0 <https://github.com/NiaOrg/NiaPy/releases/tag/2.1.0>`__ - 2023-12-19
 ---------------------------------------------------------------------------
@@ -5526,7 +5554,7 @@ Removed
 \ `Compare with
 2.0.5 <https://github.com/NiaOrg/NiaPy/compare/2.0.5...2.1.0>`__\ 
 
-.. _added-29:
+.. _added-30:
 
 Added
 ~~~~~
@@ -5549,7 +5577,7 @@ Added
   (`cc08dac <https://github.com/NiaOrg/NiaPy/commit/cc08dac1163f96bb6ee2ed394a333ebe730b2582>`__
   by zStupan).
 
-.. _fixed-46:
+.. _fixed-47:
 
 Fixed
 ~~~~~
@@ -5576,7 +5604,7 @@ Removed
   (`90a15ed <https://github.com/NiaOrg/NiaPy/commit/90a15ed1b9cb85c399616370d9f76f182ef59f43>`__
   by zStupan).
 
-.. _section-31:
+.. _section-32:
 
 `2.0.5 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.5>`__ - 2023-03-26
 ---------------------------------------------------------------------------
@@ -5584,7 +5612,7 @@ Removed
 \ `Compare with
 2.0.4 <https://github.com/NiaOrg/NiaPy/compare/2.0.4...2.0.5>`__\ 
 
-.. _fixed-47:
+.. _fixed-48:
 
 Fixed
 ~~~~~
@@ -5593,7 +5621,7 @@ Fixed
   (`45d0e5f <https://github.com/NiaOrg/NiaPy/commit/45d0e5ff3f0d327b21d35704af49b76370bc5da2>`__
   by zStupan).
 
-.. _section-32:
+.. _section-33:
 
 `2.0.4 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.4>`__ - 2022-11-20
 ---------------------------------------------------------------------------
@@ -5601,7 +5629,7 @@ Fixed
 \ `Compare with
 2.0.3 <https://github.com/NiaOrg/NiaPy/compare/2.0.3...2.0.4>`__\ 
 
-.. _fixed-48:
+.. _fixed-49:
 
 Fixed
 ~~~~~
@@ -5610,7 +5638,7 @@ Fixed
   (`51d46b2 <https://github.com/NiaOrg/NiaPy/commit/51d46b22dbda926b8d69e8dbfedd8f3099db1d44>`__
   by zStupan).
 
-.. _section-33:
+.. _section-34:
 
 `2.0.3 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.3>`__ - 2022-09-03
 ---------------------------------------------------------------------------
@@ -5618,7 +5646,7 @@ Fixed
 \ `Compare with
 2.0.2 <https://github.com/NiaOrg/NiaPy/compare/2.0.2...2.0.3>`__\ 
 
-.. _fixed-49:
+.. _fixed-50:
 
 Fixed
 ~~~~~
@@ -5633,7 +5661,7 @@ Fixed
   (`e6e5a4a <https://github.com/NiaOrg/NiaPy/commit/e6e5a4a37af903e081e7598718e4923b94886b0b>`__
   by Ales).
 
-.. _section-34:
+.. _section-35:
 
 `2.0.2 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.2>`__ - 2022-05-22
 ---------------------------------------------------------------------------
@@ -5641,7 +5669,7 @@ Fixed
 \ `Compare with
 2.0.1 <https://github.com/NiaOrg/NiaPy/compare/2.0.1...2.0.2>`__\ 
 
-.. _added-30:
+.. _added-31:
 
 Added
 ~~~~~
@@ -5650,7 +5678,7 @@ Added
   (`9a392f6 <https://github.com/NiaOrg/NiaPy/commit/9a392f60431ffa8069bc981257e1178627fbf315>`__
   by zStupan).
 
-.. _fixed-50:
+.. _fixed-51:
 
 Fixed
 ~~~~~
@@ -5659,7 +5687,7 @@ Fixed
   (`c8acca8 <https://github.com/NiaOrg/NiaPy/commit/c8acca835654449c08240416bb04cc075f883a28>`__
   by zStupan).
 
-.. _section-35:
+.. _section-36:
 
 `2.0.1 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.1>`__ - 2022-03-05
 ---------------------------------------------------------------------------
@@ -5667,7 +5695,7 @@ Fixed
 \ `Compare with
 2.0.0 <https://github.com/NiaOrg/NiaPy/compare/2.0.0...2.0.1>`__\ 
 
-.. _added-31:
+.. _added-32:
 
 Added
 ~~~~~
@@ -5686,7 +5714,7 @@ Added
   (`906db6c <https://github.com/NiaOrg/NiaPy/commit/906db6cbd082ebb3b4ac8f96e969914fba1860da>`__
   by Grega Vrbančič).
 
-.. _fixed-51:
+.. _fixed-52:
 
 Fixed
 ~~~~~
@@ -5725,7 +5753,7 @@ Fixed
   (`3698516 <https://github.com/NiaOrg/NiaPy/commit/3698516f1c46fc0e64e535ef5e87fce2f17e1351>`__
   by Francisco J. Solis).
 
-.. _section-36:
+.. _section-37:
 
 `2.0.0 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.0>`__ - 2021-12-27
 ---------------------------------------------------------------------------
@@ -5733,7 +5761,7 @@ Fixed
 \ `Compare with
 1.0.1 <https://github.com/NiaOrg/NiaPy/compare/1.0.1...2.0.0>`__\ 
 
-.. _added-32:
+.. _added-33:
 
 Added
 ~~~~~
@@ -6392,7 +6420,7 @@ Added
   (`3c55ba9 <https://github.com/NiaOrg/NiaPy/commit/3c55ba9f6cf7fda8c87127aab92fafd2dba591b6>`__
   by rhododendrom).
 
-.. _fixed-52:
+.. _fixed-53:
 
 Fixed
 ~~~~~
@@ -6794,7 +6822,7 @@ Removed
   (`f3f82df <https://github.com/NiaOrg/NiaPy/commit/f3f82df4e4f8def79a5c2ceb48ec0869aa7efb62>`__
   by Klemen).
 
-.. _section-37:
+.. _section-38:
 
 `1.0.1 <https://github.com/NiaOrg/NiaPy/releases/tag/1.0.1>`__ - 2018-03-21
 ---------------------------------------------------------------------------
@@ -6802,7 +6830,7 @@ Removed
 \ `Compare with
 1.0.0 <https://github.com/NiaOrg/NiaPy/compare/1.0.0...1.0.1>`__\ 
 
-.. _added-33:
+.. _added-34:
 
 Added
 ~~~~~
@@ -6812,7 +6840,7 @@ Added
   (`35046d3 <https://github.com/NiaOrg/NiaPy/commit/35046d37cff92e213c08e6bc678a0eb2e5246792>`__
   by GregaVrbancic).
 
-.. _fixed-53:
+.. _fixed-54:
 
 Fixed
 ~~~~~
@@ -6827,7 +6855,7 @@ Fixed
   (`8e8df85 <https://github.com/NiaOrg/NiaPy/commit/8e8df85c42955fe2ed467fc302ee6c864c73fc25>`__
   by GregaVrbancic).
 
-.. _section-38:
+.. _section-39:
 
 `1.0.0 <https://github.com/NiaOrg/NiaPy/releases/tag/1.0.0>`__ - 2018-02-28
 ---------------------------------------------------------------------------
@@ -6835,7 +6863,7 @@ Fixed
 \ `Compare with first
 commit <https://github.com/NiaOrg/NiaPy/compare/cd5a1ff3e1c9f426fde8b40a625abc654c5434c2...1.0.0>`__\ 
 
-.. _added-34:
+.. _added-35:
 
 Added
 ~~~~~
@@ -6982,7 +7010,7 @@ Added
   (`893a1b9 <https://github.com/NiaOrg/NiaPy/commit/893a1b93348586cd9719d3152856205e2e8f9c0d>`__
   by GregaVrbancic).
 
-.. _fixed-54:
+.. _fixed-55:
 
 Fixed
 ~~~~~
@@ -7144,7 +7172,7 @@ Removed
   (`9ed388b <https://github.com/NiaOrg/NiaPy/commit/9ed388b82ff17da0646997c5983fa2cbe3864fd0>`__
   by GregaVrbancic).
 
-.. _section-39:
+.. _section-40:
 
 `2.5.2 <https://github.com/NiaOrg/NiaPy/releases/tag/2.5.2>`__ - 2025-01-06
 ---------------------------------------------------------------------------
@@ -7152,7 +7180,7 @@ Removed
 \ `Compare with
 v2.5.1 <https://github.com/NiaOrg/NiaPy/compare/v2.5.1...2.5.2>`__\ 
 
-.. _fixed-55:
+.. _fixed-56:
 
 Fixed
 ~~~~~
@@ -7175,7 +7203,7 @@ Fixed
 \ `Compare with
 v2.3.1 <https://github.com/NiaOrg/NiaPy/compare/v2.3.1...v2.5.1>`__\ 
 
-.. _added-35:
+.. _added-36:
 
 Added
 ~~~~~
@@ -7184,7 +7212,7 @@ Added
   (`362f5a9 <https://github.com/NiaOrg/NiaPy/commit/362f5a933a149f76c1f9c421c44938f97c162e54>`__
   by Grega).
 
-.. _fixed-56:
+.. _fixed-57:
 
 Fixed
 ~~~~~
@@ -7207,7 +7235,7 @@ Fixed
 \ `Compare with
 v2.3.0 <https://github.com/NiaOrg/NiaPy/compare/v2.3.0...v2.3.1>`__\ 
 
-.. _fixed-57:
+.. _fixed-58:
 
 Fixed
 ~~~~~
@@ -7232,7 +7260,7 @@ v2.2.0 <https://github.com/NiaOrg/NiaPy/compare/v2.2.0...v2.3.0>`__\
 \ `Compare with
 2.1.0 <https://github.com/NiaOrg/NiaPy/compare/2.1.0...v2.2.0>`__\ 
 
-.. _added-36:
+.. _added-37:
 
 Added
 ~~~~~
@@ -7250,7 +7278,7 @@ Removed
   (`d783f69 <https://github.com/NiaOrg/NiaPy/commit/d783f69f6049c9baa6dc79189c47e1ac16d96a75>`__
   by zStupan).
 
-.. _section-40:
+.. _section-41:
 
 `2.1.0 <https://github.com/NiaOrg/NiaPy/releases/tag/2.1.0>`__ - 2023-12-19
 ---------------------------------------------------------------------------
@@ -7258,7 +7286,7 @@ Removed
 \ `Compare with
 2.0.5 <https://github.com/NiaOrg/NiaPy/compare/2.0.5...2.1.0>`__\ 
 
-.. _added-37:
+.. _added-38:
 
 Added
 ~~~~~
@@ -7281,7 +7309,7 @@ Added
   (`cc08dac <https://github.com/NiaOrg/NiaPy/commit/cc08dac1163f96bb6ee2ed394a333ebe730b2582>`__
   by zStupan).
 
-.. _fixed-58:
+.. _fixed-59:
 
 Fixed
 ~~~~~
@@ -7308,7 +7336,7 @@ Removed
   (`90a15ed <https://github.com/NiaOrg/NiaPy/commit/90a15ed1b9cb85c399616370d9f76f182ef59f43>`__
   by zStupan).
 
-.. _section-41:
+.. _section-42:
 
 `2.0.5 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.5>`__ - 2023-03-26
 ---------------------------------------------------------------------------
@@ -7316,7 +7344,7 @@ Removed
 \ `Compare with
 2.0.4 <https://github.com/NiaOrg/NiaPy/compare/2.0.4...2.0.5>`__\ 
 
-.. _fixed-59:
+.. _fixed-60:
 
 Fixed
 ~~~~~
@@ -7325,7 +7353,7 @@ Fixed
   (`45d0e5f <https://github.com/NiaOrg/NiaPy/commit/45d0e5ff3f0d327b21d35704af49b76370bc5da2>`__
   by zStupan).
 
-.. _section-42:
+.. _section-43:
 
 `2.0.4 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.4>`__ - 2022-11-20
 ---------------------------------------------------------------------------
@@ -7333,7 +7361,7 @@ Fixed
 \ `Compare with
 2.0.3 <https://github.com/NiaOrg/NiaPy/compare/2.0.3...2.0.4>`__\ 
 
-.. _fixed-60:
+.. _fixed-61:
 
 Fixed
 ~~~~~
@@ -7342,7 +7370,7 @@ Fixed
   (`51d46b2 <https://github.com/NiaOrg/NiaPy/commit/51d46b22dbda926b8d69e8dbfedd8f3099db1d44>`__
   by zStupan).
 
-.. _section-43:
+.. _section-44:
 
 `2.0.3 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.3>`__ - 2022-09-03
 ---------------------------------------------------------------------------
@@ -7350,7 +7378,7 @@ Fixed
 \ `Compare with
 2.0.2 <https://github.com/NiaOrg/NiaPy/compare/2.0.2...2.0.3>`__\ 
 
-.. _fixed-61:
+.. _fixed-62:
 
 Fixed
 ~~~~~
@@ -7365,7 +7393,7 @@ Fixed
   (`e6e5a4a <https://github.com/NiaOrg/NiaPy/commit/e6e5a4a37af903e081e7598718e4923b94886b0b>`__
   by Ales).
 
-.. _section-44:
+.. _section-45:
 
 `2.0.2 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.2>`__ - 2022-05-22
 ---------------------------------------------------------------------------
@@ -7373,7 +7401,7 @@ Fixed
 \ `Compare with
 2.0.1 <https://github.com/NiaOrg/NiaPy/compare/2.0.1...2.0.2>`__\ 
 
-.. _added-38:
+.. _added-39:
 
 Added
 ~~~~~
@@ -7382,7 +7410,7 @@ Added
   (`9a392f6 <https://github.com/NiaOrg/NiaPy/commit/9a392f60431ffa8069bc981257e1178627fbf315>`__
   by zStupan).
 
-.. _fixed-62:
+.. _fixed-63:
 
 Fixed
 ~~~~~
@@ -7391,7 +7419,7 @@ Fixed
   (`c8acca8 <https://github.com/NiaOrg/NiaPy/commit/c8acca835654449c08240416bb04cc075f883a28>`__
   by zStupan).
 
-.. _section-45:
+.. _section-46:
 
 `2.0.1 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.1>`__ - 2022-03-05
 ---------------------------------------------------------------------------
@@ -7399,7 +7427,7 @@ Fixed
 \ `Compare with
 2.0.0 <https://github.com/NiaOrg/NiaPy/compare/2.0.0...2.0.1>`__\ 
 
-.. _added-39:
+.. _added-40:
 
 Added
 ~~~~~
@@ -7418,7 +7446,7 @@ Added
   (`906db6c <https://github.com/NiaOrg/NiaPy/commit/906db6cbd082ebb3b4ac8f96e969914fba1860da>`__
   by Grega Vrbančič).
 
-.. _fixed-63:
+.. _fixed-64:
 
 Fixed
 ~~~~~
@@ -7457,7 +7485,7 @@ Fixed
   (`3698516 <https://github.com/NiaOrg/NiaPy/commit/3698516f1c46fc0e64e535ef5e87fce2f17e1351>`__
   by Francisco J. Solis).
 
-.. _section-46:
+.. _section-47:
 
 `2.0.0 <https://github.com/NiaOrg/NiaPy/releases/tag/2.0.0>`__ - 2021-12-27
 ---------------------------------------------------------------------------
@@ -7465,7 +7493,7 @@ Fixed
 \ `Compare with
 2.0.0rc18 <https://github.com/NiaOrg/NiaPy/compare/2.0.0rc18...2.0.0>`__\ 
 
-.. _added-40:
+.. _added-41:
 
 Added
 ~~~~~
@@ -7489,7 +7517,7 @@ Added
   (`e7323ce <https://github.com/NiaOrg/NiaPy/commit/e7323ce952d3a67059014f4e78796016c43ed0c9>`__
   by zStupan).
 
-.. _fixed-64:
+.. _fixed-65:
 
 Fixed
 ~~~~~
@@ -7525,7 +7553,7 @@ Removed
 \ `Compare with
 2.0.0rc17 <https://github.com/NiaOrg/NiaPy/compare/2.0.0rc17...2.0.0rc18>`__\ 
 
-.. _added-41:
+.. _added-42:
 
 Added
 ~~~~~
@@ -7543,7 +7571,7 @@ Added
   (`57965bf <https://github.com/NiaOrg/NiaPy/commit/57965bfcf6143fa28b09ff73e7613a1ab079995a>`__
   by zStupan).
 
-.. _fixed-65:
+.. _fixed-66:
 
 Fixed
 ~~~~~
@@ -7561,7 +7589,7 @@ Fixed
 \ `Compare with
 2.0.0rc16 <https://github.com/NiaOrg/NiaPy/compare/2.0.0rc16...2.0.0rc17>`__\ 
 
-.. _added-42:
+.. _added-43:
 
 Added
 ~~~~~
@@ -7573,7 +7601,7 @@ Added
   (`a6bdd5e <https://github.com/NiaOrg/NiaPy/commit/a6bdd5e4f3d2a7deec6042aff92dd2685f05f264>`__
   by zStupan).
 
-.. _fixed-66:
+.. _fixed-67:
 
 Fixed
 ~~~~~
@@ -7607,7 +7635,7 @@ Removed
 \ `Compare with
 2.0.0rc15 <https://github.com/NiaOrg/NiaPy/compare/2.0.0rc15...2.0.0rc16>`__\ 
 
-.. _fixed-67:
+.. _fixed-68:
 
 Fixed
 ~~~~~
@@ -7622,7 +7650,7 @@ Fixed
 \ `Compare with
 2.0.0rc14 <https://github.com/NiaOrg/NiaPy/compare/2.0.0rc14...2.0.0rc15>`__\ 
 
-.. _added-43:
+.. _added-44:
 
 Added
 ~~~~~
@@ -7631,7 +7659,7 @@ Added
   (`0a401cc <https://github.com/NiaOrg/NiaPy/commit/0a401ccb25bda64b09a398a969da66f15aaea6d5>`__
   by zStupan).
 
-.. _fixed-68:
+.. _fixed-69:
 
 Fixed
 ~~~~~
@@ -7679,7 +7707,7 @@ Removed
 \ `Compare with
 2.0.0rc13 <https://github.com/NiaOrg/NiaPy/compare/2.0.0rc13...2.0.0rc14>`__\ 
 
-.. _added-44:
+.. _added-45:
 
 Added
 ~~~~~
@@ -7688,7 +7716,7 @@ Added
   (`4bcd79f <https://github.com/NiaOrg/NiaPy/commit/4bcd79f14edfe1eb4adc9bd3f7ed5b89554e62bf>`__
   by zStupan).
 
-.. _fixed-69:
+.. _fixed-70:
 
 Fixed
 ~~~~~
@@ -7739,7 +7767,7 @@ Removed
 \ `Compare with
 2.0.0rc12 <https://github.com/NiaOrg/NiaPy/compare/2.0.0rc12...2.0.0rc13>`__\ 
 
-.. _added-45:
+.. _added-46:
 
 Added
 ~~~~~
@@ -7751,7 +7779,7 @@ Added
   (`0b5b6a8 <https://github.com/NiaOrg/NiaPy/commit/0b5b6a8c18b711284d47668f5c5311213811eb02>`__
   by zStupan).
 
-.. _fixed-70:
+.. _fixed-71:
 
 Fixed
 ~~~~~
@@ -7785,7 +7813,7 @@ Removed
 \ `Compare with
 2.0.0rc11 <https://github.com/NiaOrg/NiaPy/compare/2.0.0rc11...2.0.0rc12>`__\ 
 
-.. _added-46:
+.. _added-47:
 
 Added
 ~~~~~
@@ -7794,7 +7822,7 @@ Added
   (`ca02a4d <https://github.com/NiaOrg/NiaPy/commit/ca02a4dd70ae99d027695ba1069c133a95297c0b>`__
   by Francisco J. Solis-Munoz).
 
-.. _fixed-71:
+.. _fixed-72:
 
 Fixed
 ~~~~~
@@ -7828,7 +7856,7 @@ Fixed
 \ `Compare with
 2.0.0rc10 <https://github.com/NiaOrg/NiaPy/compare/2.0.0rc10...2.0.0rc11>`__\ 
 
-.. _added-47:
+.. _added-48:
 
 Added
 ~~~~~
@@ -7855,7 +7883,7 @@ Added
   (`7e9cafd <https://github.com/NiaOrg/NiaPy/commit/7e9cafdf32ce59bdb9045f6ca8c751be695eff5c>`__
   by Klemen Berkovic).
 
-.. _fixed-72:
+.. _fixed-73:
 
 Fixed
 ~~~~~
@@ -7885,7 +7913,7 @@ Fixed
 \ `Compare with
 2.0.0rc9 <https://github.com/NiaOrg/NiaPy/compare/2.0.0rc9...2.0.0rc10>`__\ 
 
-.. _added-48:
+.. _added-49:
 
 Added
 ~~~~~
@@ -7909,7 +7937,7 @@ Added
   (`e92dd26 <https://github.com/NiaOrg/NiaPy/commit/e92dd266466ab98666bed62cb1f1b41b40d0df85>`__
   by Klemen@Haxor).
 
-.. _fixed-73:
+.. _fixed-74:
 
 Fixed
 ~~~~~
@@ -7943,7 +7971,7 @@ Removed
 \ `Compare with
 2.0.0rc8 <https://github.com/NiaOrg/NiaPy/compare/2.0.0rc8...2.0.0rc9>`__\ 
 
-.. _fixed-74:
+.. _fixed-75:
 
 Fixed
 ~~~~~
@@ -7958,7 +7986,7 @@ Fixed
 \ `Compare with
 2.0.0rc7 <https://github.com/NiaOrg/NiaPy/compare/2.0.0rc7...2.0.0rc8>`__\ 
 
-.. _fixed-75:
+.. _fixed-76:
 
 Fixed
 ~~~~~
@@ -7973,7 +8001,7 @@ Fixed
 \ `Compare with
 2.0.0rc6 <https://github.com/NiaOrg/NiaPy/compare/2.0.0rc6...2.0.0rc7>`__\ 
 
-.. _fixed-76:
+.. _fixed-77:
 
 Fixed
 ~~~~~
@@ -8000,7 +8028,7 @@ Removed
 \ `Compare with
 2.0.0rc5 <https://github.com/NiaOrg/NiaPy/compare/2.0.0rc5...2.0.0rc6>`__\ 
 
-.. _added-49:
+.. _added-50:
 
 Added
 ~~~~~
@@ -8199,7 +8227,7 @@ Added
   (`a49e283 <https://github.com/NiaOrg/NiaPy/commit/a49e283fb3346546f5e37a1eb64235e49b92d06a>`__
   by mihaelmika).
 
-.. _fixed-77:
+.. _fixed-78:
 
 Fixed
 ~~~~~
@@ -8241,7 +8269,7 @@ Removed
 \ `Compare with
 2.0.0rc4 <https://github.com/NiaOrg/NiaPy/compare/2.0.0rc4...2.0.0rc5>`__\ 
 
-.. _added-50:
+.. _added-51:
 
 Added
 ~~~~~
@@ -8383,7 +8411,7 @@ Added
   (`5c5a885 <https://github.com/NiaOrg/NiaPy/commit/5c5a885267cfe6664fd9a8d3ca51199a0a5c665b>`__
   by Klemen Berkovic).
 
-.. _fixed-78:
+.. _fixed-79:
 
 Fixed
 ~~~~~
@@ -8464,7 +8492,7 @@ Removed
 \ `Compare with
 2.0.0rc3 <https://github.com/NiaOrg/NiaPy/compare/2.0.0rc3...2.0.0rc4>`__\ 
 
-.. _fixed-79:
+.. _fixed-80:
 
 Fixed
 ~~~~~
@@ -8479,7 +8507,7 @@ Fixed
 \ `Compare with
 2.0.0rc2 <https://github.com/NiaOrg/NiaPy/compare/2.0.0rc2...2.0.0rc3>`__\ 
 
-.. _added-51:
+.. _added-52:
 
 Added
 ~~~~~
@@ -8539,7 +8567,7 @@ Added
   (`fc29c13 <https://github.com/NiaOrg/NiaPy/commit/fc29c1301b534a11c182f366ae7076e20a4d1b38>`__
   by Klemen).
 
-.. _fixed-80:
+.. _fixed-81:
 
 Fixed
 ~~~~~
@@ -8603,7 +8631,7 @@ Removed
 \ `Compare with
 1.0.1 <https://github.com/NiaOrg/NiaPy/compare/1.0.1...2.0.0rc1>`__\ 
 
-.. _added-52:
+.. _added-53:
 
 Added
 ~~~~~
@@ -8801,7 +8829,7 @@ Added
   (`3c55ba9 <https://github.com/NiaOrg/NiaPy/commit/3c55ba9f6cf7fda8c87127aab92fafd2dba591b6>`__
   by rhododendrom).
 
-.. _fixed-81:
+.. _fixed-82:
 
 Fixed
 ~~~~~
@@ -8907,7 +8935,7 @@ Removed
   (`f3f82df <https://github.com/NiaOrg/NiaPy/commit/f3f82df4e4f8def79a5c2ceb48ec0869aa7efb62>`__
   by Klemen).
 
-.. _section-47:
+.. _section-48:
 
 `1.0.1 <https://github.com/NiaOrg/NiaPy/releases/tag/1.0.1>`__ - 2018-03-21
 ---------------------------------------------------------------------------
@@ -8915,7 +8943,7 @@ Removed
 \ `Compare with
 1.0.0 <https://github.com/NiaOrg/NiaPy/compare/1.0.0...1.0.1>`__\ 
 
-.. _added-53:
+.. _added-54:
 
 Added
 ~~~~~
@@ -8925,7 +8953,7 @@ Added
   (`35046d3 <https://github.com/NiaOrg/NiaPy/commit/35046d37cff92e213c08e6bc678a0eb2e5246792>`__
   by GregaVrbancic).
 
-.. _fixed-82:
+.. _fixed-83:
 
 Fixed
 ~~~~~
@@ -8940,7 +8968,7 @@ Fixed
   (`8e8df85 <https://github.com/NiaOrg/NiaPy/commit/8e8df85c42955fe2ed467fc302ee6c864c73fc25>`__
   by GregaVrbancic).
 
-.. _section-48:
+.. _section-49:
 
 `1.0.0 <https://github.com/NiaOrg/NiaPy/releases/tag/1.0.0>`__ - 2018-02-28
 ---------------------------------------------------------------------------
@@ -8960,7 +8988,7 @@ Fixed
 \ `Compare with
 0.1.3a2 <https://github.com/NiaOrg/NiaPy/compare/0.1.3a2...1.0.0rc1>`__\ 
 
-.. _added-54:
+.. _added-55:
 
 Added
 ~~~~~
@@ -8969,7 +8997,7 @@ Added
   (`8de916b <https://github.com/NiaOrg/NiaPy/commit/8de916bfaa2591945233b48d05886eca0938fb06>`__
   by GregaVrbancic).
 
-.. _fixed-83:
+.. _fixed-84:
 
 Fixed
 ~~~~~
@@ -8999,7 +9027,7 @@ Changed
 \ `Compare with
 0.1.3a1 <https://github.com/NiaOrg/NiaPy/compare/0.1.3a1...0.1.3a2>`__\ 
 
-.. _fixed-84:
+.. _fixed-85:
 
 Fixed
 ~~~~~
@@ -9014,7 +9042,7 @@ Fixed
 \ `Compare with
 0.1.2a4 <https://github.com/NiaOrg/NiaPy/compare/0.1.2a4...0.1.3a1>`__\ 
 
-.. _fixed-85:
+.. _fixed-86:
 
 Fixed
 ~~~~~
@@ -9029,7 +9057,7 @@ Fixed
 \ `Compare with
 0.1.2a3 <https://github.com/NiaOrg/NiaPy/compare/0.1.2a3...0.1.2a4>`__\ 
 
-.. _fixed-86:
+.. _fixed-87:
 
 Fixed
 ~~~~~
@@ -9044,7 +9072,7 @@ Fixed
 \ `Compare with
 0.1.2a2 <https://github.com/NiaOrg/NiaPy/compare/0.1.2a2...0.1.2a3>`__\ 
 
-.. _fixed-87:
+.. _fixed-88:
 
 Fixed
 ~~~~~
@@ -9069,7 +9097,7 @@ Fixed
 \ `Compare with first
 commit <https://github.com/NiaOrg/NiaPy/compare/cd5a1ff3e1c9f426fde8b40a625abc654c5434c2...0.1.2a1>`__\ 
 
-.. _added-55:
+.. _added-56:
 
 Added
 ~~~~~
@@ -9211,7 +9239,7 @@ Added
   (`893a1b9 <https://github.com/NiaOrg/NiaPy/commit/893a1b93348586cd9719d3152856205e2e8f9c0d>`__
   by GregaVrbancic).
 
-.. _fixed-88:
+.. _fixed-89:
 
 Fixed
 ~~~~~
@@ -9352,7 +9380,7 @@ Removed
   (`9ed388b <https://github.com/NiaOrg/NiaPy/commit/9ed388b82ff17da0646997c5983fa2cbe3864fd0>`__
   by GregaVrbancic).
 
-.. _section-49:
+.. _section-50:
 
 `2.5.1 <https://github.com/NiaOrg/NiaPy/releases/tag/2.3.1>`__ - 2024-05-17
 ---------------------------------------------------------------------------
@@ -9360,7 +9388,7 @@ Removed
 \ `Compare with
 v2.3.0 <https://github.com/NiaOrg/NiaPy/compare/v2.3.0...2.3.1>`__\ 
 
-.. _fixed-89:
+.. _fixed-90:
 
 Fixed
 ~~~~~
@@ -9382,7 +9410,7 @@ Fixed
 \ `Compare with
 2.1.0 <https://github.com/NiaOrg/NiaPy/compare/2.1.0...v2.2.0>`__\ 
 
-.. _added-56:
+.. _added-57:
 
 Added
 ~~~~~
@@ -9400,7 +9428,7 @@ Removed
   (`d783f69 <https://github.com/NiaOrg/NiaPy/commit/d783f69f6049c9baa6dc79189c47e1ac16d96a75>`__
   by zStupan).
 
-.. _section-50:
+.. _section-51:
 
 `2.1.0 <https://github.com/NiaOrg/NiaPy/releases/tag/2.1.0>`__ - 2023-12-19
 ---------------------------------------------------------------------------
@@ -9408,7 +9436,7 @@ Removed
 \ `Compare with
 2.0.5 <https://github.com/NiaOrg/NiaPy/compare/2.0.5...2.1.0>`__\ 
 
-.. _added-57:
+.. _added-58:
 
 Added
 ~~~~~
@@ -9431,7 +9459,7 @@ Added
   (`cc08dac <https://github.com/NiaOrg/NiaPy/commit/cc08dac1163f96bb6ee2ed394a333ebe730b2582>`__
   by zStupan).
 
-.. _fixed-90:
+.. _fixed-91:
 
 Fixed
 ~~~~~
@@ -9458,7 +9486,7 @@ Removed
   (`90a15ed <https://github.com/NiaOrg/NiaPy/commit/90a15ed1b9cb85c399616370d9f76f182ef59f43>`__
   by zStupan).
 
-.. _section-51:
+.. _section-52:
 
 `2.0.5 <https://github.com/NiaOrg/NiaPy/tree/2.0.5>`__ (2023-03-26)
 -------------------------------------------------------------------
@@ -9482,7 +9510,7 @@ Changelog <https://github.com/NiaOrg/NiaPy/compare/2.0.4...2.0.5>`__
   `#397 <https://github.com/NiaOrg/NiaPy/pull/397>`__
   (`zStupan <https://github.com/zStupan>`__)
 
-.. _section-52:
+.. _section-53:
 
 `2.0.4 <https://github.com/NiaOrg/NiaPy/tree/2.0.4>`__ (2022-11-20)
 -------------------------------------------------------------------
@@ -9500,7 +9528,7 @@ Changelog <https://github.com/NiaOrg/NiaPy/compare/2.0.3...2.0.4>`__
   `#395 <https://github.com/NiaOrg/NiaPy/pull/395>`__
   (`zStupan <https://github.com/zStupan>`__)
 
-.. _section-53:
+.. _section-54:
 
 `2.0.3 <https://github.com/NiaOrg/NiaPy/tree/2.0.3>`__ (2022-09-03)
 -------------------------------------------------------------------
@@ -9530,7 +9558,7 @@ Changelog <https://github.com/NiaOrg/NiaPy/compare/2.0.2...2.0.3>`__
   `#389 <https://github.com/NiaOrg/NiaPy/pull/389>`__
   (`firefly-cpp <https://github.com/firefly-cpp>`__)
 
-.. _section-54:
+.. _section-55:
 
 `2.0.2 <https://github.com/NiaOrg/NiaPy/tree/2.0.2>`__ (2022-05-22)
 -------------------------------------------------------------------
@@ -9555,7 +9583,7 @@ Changelog <https://github.com/NiaOrg/NiaPy/compare/2.0.1...2.0.2>`__
 - Fix get_parameters `#383 <https://github.com/NiaOrg/NiaPy/pull/383>`__
   (`zStupan <https://github.com/zStupan>`__)
 
-.. _section-55:
+.. _section-56:
 
 `2.0.1 <https://github.com/NiaOrg/NiaPy/tree/2.0.1>`__ (2022-03-05)
 -------------------------------------------------------------------
@@ -9623,7 +9651,7 @@ Changelog <https://github.com/NiaOrg/NiaPy/compare/2.0.0...2.0.1>`__
   `#362 <https://github.com/NiaOrg/NiaPy/pull/362>`__
   (`sisco0 <https://github.com/sisco0>`__)
 
-.. _section-56:
+.. _section-57:
 
 `2.0.0 <https://github.com/NiaOrg/NiaPy/tree/2.0.0>`__ (2021-12-27)
 -------------------------------------------------------------------
@@ -10287,7 +10315,7 @@ Changelog <https://github.com/NiaOrg/NiaPy/compare/1.0.2...2.0.0rc3>`__
 - HBA - bugfix `#157 <https://github.com/NiaOrg/NiaPy/pull/157>`__
   (`kivancguckiran <https://github.com/kivancguckiran>`__)
 
-.. _section-57:
+.. _section-58:
 
 `1.0.2 <https://github.com/NiaOrg/NiaPy/tree/1.0.2>`__ (2018-10-24)
 -------------------------------------------------------------------
@@ -10304,7 +10332,7 @@ Changelog <https://github.com/NiaOrg/NiaPy/compare/1.0.2...2.0.0rc3>`__
 - fix Bat Algorithm `#161 <https://github.com/NiaOrg/NiaPy/pull/161>`__
   (`GregaVrbancic <https://github.com/GregaVrbancic>`__)
 
-.. _section-58:
+.. _section-59:
 
 `2 <https://github.com/NiaOrg/NiaPy/tree/2>`__ (2018-08-30)
 -----------------------------------------------------------
@@ -10391,7 +10419,7 @@ Changelog <https://github.com/NiaOrg/NiaPy/compare/1.0.1...2.0.0rc1>`__
 - DOI added `#128 <https://github.com/NiaOrg/NiaPy/pull/128>`__
   (`lucijabrezocnik <https://github.com/lucijabrezocnik>`__)
 
-.. _section-59:
+.. _section-60:
 
 `1.0.1 <https://github.com/NiaOrg/NiaPy/tree/1.0.1>`__ (2018-03-21)
 -------------------------------------------------------------------
@@ -10436,7 +10464,7 @@ Changelog <https://github.com/NiaOrg/NiaPy/compare/1.0.0...1.0.1>`__
   `#114 <https://github.com/NiaOrg/NiaPy/pull/114>`__
   (`mlaky88 <https://github.com/mlaky88>`__)
 
-.. _section-60:
+.. _section-61:
 
 `1.0.0 <https://github.com/NiaOrg/NiaPy/tree/1.0.0>`__ (2018-02-28)
 -------------------------------------------------------------------
