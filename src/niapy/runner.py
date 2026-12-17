@@ -23,7 +23,8 @@ __all__ = ["Runner"]
 
 
 def _derive_run_rng(base_seed, seed_rng, problem_index, run_index):
-    r"""Create the random generator for one benchmark repeat.
+    r"""
+    Create the random generator for one benchmark repeat.
 
     Args:
         base_seed: Seed stored on the algorithm template. May be `None`, an integer,
@@ -33,7 +34,8 @@ def _derive_run_rng(base_seed, seed_rng, problem_index, run_index):
         problem_index (int): Index of the problem within this run.
         run_index (int): Index of the repeat within the problem.
 
-    Returns:
+    Returns
+    -------
         numpy.random.Generator: Generator dedicated to a single repeat.
 
     """
