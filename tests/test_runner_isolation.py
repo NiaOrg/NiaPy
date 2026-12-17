@@ -11,7 +11,10 @@ from niapy.util.factory import get_algorithm
 
 
 class FailingAlgorithm(Algorithm):
+    r"""Algorithm that always fails in the iteration step, for testing failure handling."""
+
     def __init__(self, **kwargs):
+        r"""Initialize the failing test algorithm with a small default population."""
         kwargs.setdefault('population_size', 10)
         super().__init__(**kwargs)
 
