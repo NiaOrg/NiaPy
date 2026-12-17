@@ -129,7 +129,7 @@ class Runner:
                 self.results[alg_name][problem_name] = []
                 for run_index in range(self.runs):
                     if isinstance(alg, Algorithm):
-                        algorithm = copy.deepcopy(alg)
+                        algorithm = copy.deepcopy(alg, {id(alg.exception): None})
                         algorithm.exception = None
                         algorithm.callbacks.set_algorithm(algorithm)
                         base_seed = getattr(alg, 'seed', None)
