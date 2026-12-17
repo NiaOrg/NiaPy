@@ -40,14 +40,11 @@ def _derive_run_rng(base_seed, seed_rng, problem_index, run_index):
     if base_seed is None:
         return default_rng()
     if isinstance(base_seed, SeedSequence):
-        entropy = base_seed.entropy
-        if entropy is None:
-            return default_rng()
-        if isinstance(entropy, (tuple, list)):
-            tail = [*entropy, problem_index, run_index]
-        else:
-            tail = [entropy, problem_index, run_index]
-        return default_rng(SeedSequence(tail).generate_state(1)[0])
+        return default_rng(SeedSequence(
+            base_seed.entropy,
+            spawn_key=base_seed.spawn_key + (problem_index, run_index),
+            pool_size=base_seed.pool_size,
+        ))
     if isinstance(base_seed, Generator):
         if not isinstance(seed_rng, Generator):
             seed_rng = default_rng()
