@@ -130,6 +130,7 @@ class TestProblemFunctions(TestCase):
         """Test the alpine 1 function."""
         fun = get_problem('alpine1', self.dimension, -10.0, 10.0)
         self.assertEqual(fun(self.array), 0.0)
+        self.assertAlmostEqual(fun(np.full(self.dimension, np.pi / 2)), self.dimension * 0.55 * np.pi)
 
     def test_alpine2(self):
         """Test the alpine 2 function."""
@@ -155,6 +156,7 @@ class TestProblemFunctions(TestCase):
         """Test the discus function."""
         fun = get_problem('discus', self.dimension, -100, 100)
         self.assertAlmostEqual(fun(self.array10), 1000054.0, delta=1e-4)
+        self.assertAlmostEqual(fun(self.array6), 1000004.0)
 
     def test_elliptic(self):
         """Test the elliptic function."""
@@ -190,6 +192,8 @@ class TestProblemFunctions(TestCase):
         """Test the katsuura function."""
         fun = get_problem('katsuura', self.dimension, -100, 100)
         self.assertAlmostEqual(fun(self.array), 1)
+        self.assertAlmostEqual(fun(self.array2), 1)
+        self.assertAlmostEqual(fun(np.full(self.dimension, 0.25)), 1.25 * 1.5 * 1.75 * 2 * 2.25)
 
     def test_modified_schwefel(self):
         """Test the modified schwefel function."""
@@ -204,7 +208,8 @@ class TestProblemFunctions(TestCase):
     def test_happy_cat(self):
         """Test the happy cat function."""
         fun = get_problem('happy_cat', self.dimension, alpha=0.125)
-        self.assertAlmostEqual(fun(self.array10), 15.1821333, delta=1e-4)
+        self.assertAlmostEqual(fun(self.array10), 9 + 50 ** 0.125)
+        self.assertAlmostEqual(fun(self.array6), 0.0)
 
     def test_qing(self):
         """Test the qing function."""
@@ -225,6 +230,7 @@ class TestProblemFunctions(TestCase):
         """Test the levy function."""
         fun = get_problem('levy', dimension=2, lower=0, upper=np.pi)
         self.assertAlmostEqual(fun(np.ones(2)), 0.0)
+        self.assertAlmostEqual(fun(-np.ones(2)), 1.5 + 2.5 * np.cos(1) ** 2)
 
     def test_sphere2(self):
         """Test the sphere 2 function."""
@@ -245,6 +251,7 @@ class TestProblemFunctions(TestCase):
         """Test the perm function."""
         fun = get_problem('perm', dimension=2)
         self.assertAlmostEqual(fun(np.array([1.0, 0.5])), 0.0)
+        self.assertAlmostEqual(fun(np.ones(2)), 1.25 ** 2 + 1.875 ** 2)
 
     def test_zakharov(self):
         """Test the zakharov function."""
@@ -256,6 +263,7 @@ class TestProblemFunctions(TestCase):
         fun = get_problem('dixon_price', 2, -10, 10)
         solution = np.array([1.0, 0.70710678])
         self.assertAlmostEqual(fun(solution), 0.0)
+        self.assertAlmostEqual(fun(np.ones(2)), 2.0)
 
     def test_powell(self):
         """Tests the powell function."""
