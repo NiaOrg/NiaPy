@@ -75,6 +75,6 @@ class HappyCat(Problem):
                 \sum_{i = 1}^D x_i) / D + 0.5$'''
 
     def _evaluate(self, x):
-        val1 = np.sum(np.abs(x * x - self.dimension) ** self.alpha)
+        val1 = np.abs(np.sum(x * x) - self.dimension) ** self.alpha
         val2 = np.sum((0.5 * x * x + x) / self.dimension)
         return val1 + val2 + 0.5

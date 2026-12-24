@@ -20,7 +20,7 @@ class Perm(Problem):
     Function:
     **Perm Function**
 
-        :math:`f(\textbf{x}) = \sum_{i = 1}^D \left( \sum_{j = 1}^D (j - \beta) \left( x_j^i - \frac{1}{j^i} \right) \right)^2`
+        :math:`f(\textbf{x}) = \sum_{i = 1}^D \left( \sum_{j = 1}^D (j + \beta) \left( x_j^i - \frac{1}{j^i} \right) \right)^2`
 
         **Input domain:**
         The function can be defined on any input domain but it is usually
@@ -31,10 +31,10 @@ class Perm(Problem):
 
     LaTeX formats:
         Inline:
-            $f(\textbf{x}) = \sum_{i = 1}^D \left( \sum_{j = 1}^D (j - \beta) \left( x_j^i - \frac{1}{j^i} \right) \right)^2$
+            $f(\textbf{x}) = \sum_{i = 1}^D \left( \sum_{j = 1}^D (j + \beta) \left( x_j^i - \frac{1}{j^i} \right) \right)^2$
 
         Equation:
-            \begin{equation} f(\textbf{x}) = \sum_{i = 1}^D \left( \sum_{j = 1}^D (j - \beta) \left( x_j^i - \frac{1}{j^i} \right) \right)^2 \end{equation}
+            \begin{equation} f(\textbf{x}) = \sum_{i = 1}^D \left( \sum_{j = 1}^D (j + \beta) \left( x_j^i - \frac{1}{j^i} \right) \right)^2 \end{equation}
 
         Domain:
             $-D \leq x_i \leq D$
@@ -67,11 +67,10 @@ class Perm(Problem):
             str: Latex code.
 
         """
-        return r'''$f(\textbf{x}) = \sum_{i = 1}^D \left( \sum_{j = 1}^D (j - \beta) \left( x_j^i - \frac{1}{j^i} \right) \right)^2$'''
+        return r'''$f(\textbf{x}) = \sum_{i = 1}^D \left( \sum_{j = 1}^D (j + \beta) \left( x_j^i - \frac{1}{j^i} \right) \right)^2$'''
 
     def _evaluate(self, x):
-        ii = np.arange(1, self.dimension + 1)
-        jj = np.tile(ii, (self.dimension, 1))
-        x_matrix = np.tile(x, (self.dimension, 1))
-        inner = np.sum((jj + self.beta) * (np.power(x_matrix, ii) - np.power(1.0 / jj, ii)), axis=0)
+        j = np.arange(1, self.dimension + 1)
+        i = j.reshape(-1, 1)
+        inner = np.sum((j + self.beta) * (np.power(x, i) - np.power(1.0 / j, i)), axis=1)
         return np.sum(inner ** 2)

@@ -69,5 +69,5 @@ class Katsuura(Problem):
     def _evaluate(self, x):
         k = np.atleast_2d(np.arange(1, 33)).T
         i = np.arange(1, self.dimension + 1)
-        inner = np.round(2 ** k * x) * (2.0 ** (-k))
+        inner = np.abs(2.0 ** k * x - np.round(2.0 ** k * x)) * (2.0 ** (-k))
         return np.prod(np.sum(inner, axis=0) * i + 1)
