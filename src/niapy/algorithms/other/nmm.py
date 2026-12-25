@@ -142,7 +142,7 @@ class NelderMeadMethod(Algorithm):
         x0 = np.sum(population[:-1], axis=0) / (len(population) - 1)
         xr = x0 + self.alpha * (x0 - population[-1])
         rs = task.eval(xr)
-        if population_fitness[0] >= rs < population_fitness[-2]:
+        if population_fitness[0] <= rs < population_fitness[-2]:
             population[-1], population_fitness[-1] = xr, rs
             return population, population_fitness
         if rs < population_fitness[0]:
