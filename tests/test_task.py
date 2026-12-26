@@ -182,3 +182,26 @@ class TaskTestCase(TestCase):
         t_r1, t_r2 = self.task.convergence_data(x_axis='evals')
         self.assertTrue(np.array_equal(r2, t_r2))
         self.assertTrue(np.array_equal(r1, t_r1))
+
+    def test_maximization_convergence(self):
+        """Both axes report the best objective, even across zero."""
+        class Linear(Problem):
+            def _evaluate(self, x):
+                return x[0]
+
+        task = Task(problem=Linear(1, -10, 10),
+                    optimization_type=OptimizationType.MAXIMIZATION)
+        for value in (-3, -4, -1, -1, 2, 1):
+            self.assertEqual(task.eval(np.array([value])), -value)
+            task.next_iter()
+
+        self.assertEqual(task.evals, 6)
+        self.assertEqual(task.x_f, 2)
+        iters, best = task.convergence_data('iters')
+        np.testing.assert_array_equal(iters, np.arange(6))
+        np.testing.assert_array_equal(best, [-3, -3, -1, -1, 2, 2])
+
+        # Evaluation history ends at the last improvement.
+        evals, best = task.convergence_data('evals')
+        np.testing.assert_array_equal(evals, [1, 2, 3, 4, 5])
+        np.testing.assert_array_equal(best, [-3, -3, -1, -1, 2])
