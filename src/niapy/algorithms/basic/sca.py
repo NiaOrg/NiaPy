@@ -151,7 +151,8 @@ class SineCosineAlgorithm(Algorithm):
                 5. Additional arguments.
 
         """
-        r1 = self.a - (task.iters + 1) * (self.a / task.max_iters)
+        max_t = task.max_iters if not np.isinf(task.max_iters) else task.max_evals / self.population_size
+        r1 = self.a - (task.iters + 1) * (self.a / max_t)
         r2 = self.uniform(0, 2 * np.pi)
         r3 = self.uniform(self.r_min, self.r_max)
         r4 = self.random()
