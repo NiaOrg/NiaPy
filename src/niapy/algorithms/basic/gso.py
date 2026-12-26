@@ -172,15 +172,15 @@ class GlowwormSwarmOptimization(Algorithm):
             i (int): Index of the glowworm.
 
         Returns:
-            int: Index i-th glowworm will move towards.
+            int: Index i-th glowworm will move towards, or i if it has no neighbor to move to.
 
         """
         r, b_l, b_u = self.random(), 0, 0
         for j in range(self.population_size):
-            b_l, b_u = b_u, b_u + pb[i]
+            b_l, b_u = b_u, b_u + pb[j]
             if b_l < r < b_u:
                 return j
-        return self.integers(self.population_size)
+        return i
 
     def calculate_luciferin(self, luciferin, fitness):
         return (1 - self.rho) * luciferin + self.gamma * fitness
@@ -444,4 +444,5 @@ class GlowwormSwarmOptimizationV3(GlowwormSwarmOptimization):
 
     def range_update(self, range_, neighbors, sensing_range):
         """Update range."""
-        return range_ + (self.beta * np.sum(neighbors)) if np.sum(neighbors) < self.nt else (-self.beta1 * np.sum(neighbors))
+        count = np.sum(neighbors)
+        return range_ + (self.beta * count if count < self.nt else -self.beta1 * count)
