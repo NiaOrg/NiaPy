@@ -31,3 +31,11 @@ class SCATestCase(AlgorithmTestCase):
         best_x, best_fitness = sca.get_best(population, fitness)
         new_population, _, _, _, _ = sca.run_iteration(task, population.copy(), fitness, best_x, best_fitness)
         self.assertFalse(np.array_equal(population, new_population))
+
+    def test_max_evals_matches_max_iters(self):
+        # 500 evaluations: the initial population and 49 iterations
+        fitness = []
+        for kwargs in ({'max_evals': 500}, {'max_evals': 500, 'max_iters': 50}):
+            sca = self.algo(population_size=10, seed=self.seed)
+            fitness.append(sca.run(Task(problem=MyProblem(), **kwargs))[1])
+        self.assertEqual(fitness[0], fitness[1])
