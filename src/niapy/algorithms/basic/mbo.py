@@ -149,10 +149,10 @@ class MonarchButterflyOptimization(Algorithm):
             for i in range(dimension):
                 r1 = self.random() * self.period
                 if r1 <= self.partition:
-                    r2 = self.integers(np1 - 1)
+                    r2 = self.integers(np1)
                     butterflies[k1, i] = pop1[r2, i]
                 else:
-                    r3 = self.integers(np2 - 1)
+                    r3 = self.integers(np2)
                     butterflies[k1, i] = pop2[r3, i]
         return butterflies
 
@@ -181,8 +181,8 @@ class MonarchButterflyOptimization(Algorithm):
                 if self.uniform(0.0, 1.0) >= self.partition:
                     butterflies[k2, i] = best[i]
                 else:
-                    r4 = self.integers(np2 - 1)
-                    butterflies[k2, i] = pop2[r4, 1]
+                    r4 = self.integers(np2)
+                    butterflies[k2, i] = pop2[r4, i]
                     if self.uniform(0.0, 1.0) > self.bar:
                         butterflies[k2, i] += scale * (delta_x[i] - 0.5)
         return butterflies
@@ -256,6 +256,7 @@ class MonarchButterflyOptimization(Algorithm):
         current_best = params.pop('current_best')
 
         elite = np.copy(population[:self.keep])
+        elite_fitness = np.copy(population_fitness[:self.keep])
         max_t = task.max_iters if not np.isinf(task.max_iters) else task.max_evals / self.population_size
         population = np.apply_along_axis(task.repair, 1,
                                          self.migration_operator(task.dimension, self.np1, self.np2, population))
@@ -265,6 +266,8 @@ class MonarchButterflyOptimization(Algorithm):
         population_fitness, population = self.evaluate_and_sort(task, population)
         current_best = population[0]
         population[-self.keep:] = elite
-        population_fitness, population = self.evaluate_and_sort(task, population)
+        population_fitness[-self.keep:] = elite_fitness
+        indices = np.argsort(population_fitness)
+        population, population_fitness = population[indices], population_fitness[indices]
         best_x, best_fitness = self.get_best(population, population_fitness, best_x, best_fitness)
         return population, population_fitness, best_x, best_fitness, {'current_best': current_best}
