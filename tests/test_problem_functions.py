@@ -166,7 +166,12 @@ class TestProblemFunctions(TestCase):
     def test_expanded_griewank_plus_rosenbrock(self):
         """Test the expanded griewank plus rosenbrock function."""
         fun = get_problem('expanded_griewank_plus_rosenbrock', self.dimension, -100, 100)
-        self.assertAlmostEqual(fun(self.array), 2.2997, delta=1e2)
+        self.assertAlmostEqual(fun(np.ones(self.dimension)), 0.0)
+        # g(x, y) is 1 for every pair
+        self.assertAlmostEqual(fun(np.zeros(self.dimension)), self.dimension * (1 / 4000 - np.cos(1) + 1))
+        # only the pair (x_D, x_1) is not at the optimum
+        fun = get_problem('expanded_griewank_plus_rosenbrock', 2, -100, 100)
+        self.assertAlmostEqual(fun(np.array([1.0, 2.0])), 901 ** 2 / 4000 - np.cos(901) + 100 ** 2 / 4000 - np.cos(100) + 2)
 
     def test_expanded_schaffer(self):
         """Test the expanded schaffer function."""
@@ -198,7 +203,11 @@ class TestProblemFunctions(TestCase):
     def test_modified_schwefel(self):
         """Test the modified schwefel function."""
         fun = get_problem('modified_schwefel', self.dimension, -100, 100)
-        self.assertAlmostEqual(fun(self.array10), 6.9448853328785844, delta=350)
+        self.assertAlmostEqual(fun(np.zeros(self.dimension)), 0.0, delta=1e-2)
+        # values of the reference implementation of CEC 2014
+        fun = get_problem('modified_schwefel', 2, -2000, 2000)
+        self.assertAlmostEqual(fun(np.array([90.0, 90.0])), 957.8817, delta=1e-3)
+        self.assertAlmostEqual(fun(np.array([-1000.0, 600.0])), 1220.9275, delta=1e-3)
 
     def test_weierstrass(self):
         """Test the weierstrass function."""

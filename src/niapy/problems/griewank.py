@@ -96,7 +96,7 @@ class ExpandedGriewankPlusRosenbrock(Problem):
         evaluated on the hypercube :math:`x_i ∈ [-100, 100]`, for all :math:`i = 1, 2,..., D`.
 
         **Global minimum:**
-        :math:`f(x^*) = 0`, at :math:`x_i^* = 0`
+        :math:`f(x^*) = 0`, at :math:`x_i^* = 1`
 
     LaTeX formats:
         Inline:
@@ -138,6 +138,6 @@ class ExpandedGriewankPlusRosenbrock(Problem):
         return r'''$f(\textbf{x}) = h(g(x_D, x_1)) + \sum_{i=2}^D h(g(x_{i - 1}, x_i)) \\ g(x, y) = 100 (x^2 - y)^2 + (x - 1)^2 \\ h(z) = \frac{z^2}{4000} - \cos \left( \frac{z}{\sqrt{1}} \right) + 1$'''
 
     def _evaluate(self, x):
-        x1 = 100.0 * (x[1:] - x[:-1] ** 2.0) ** 2.0 + (1 - x[:-1]) ** 2.0
-        x2 = x1 * x1 / 4000.0 - np.cos(x1 / np.sqrt(np.arange(1, self.dimension)))
-        return np.sum(x2)
+        x_next = np.roll(x, -1)
+        tmp = 100.0 * (x ** 2 - x_next) ** 2 + (x - 1) ** 2
+        return np.sum(tmp ** 2 / 4000.0 - np.cos(tmp) + 1.0)
