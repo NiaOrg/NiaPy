@@ -4,6 +4,7 @@ import logging
 import numpy as np
 
 from niapy.algorithms.algorithm import Algorithm, Individual, default_individual_init
+from niapy.util.array import objects_to_array
 
 logging.basicConfig()
 logger = logging.getLogger('niapy.algorithms.basic')
@@ -51,6 +52,14 @@ def roulette_selection(pop, ic, _ts, x_b, rng):
     return pop[ic].x if rng.random() < qi else x_b
 
 
+def _mate_index(pop, ic, rng):
+    r"""Pick the index of a random individual other than `ic`."""
+    if len(pop) == 1:
+        return ic
+    io = rng.integers(len(pop) - 1)
+    return io + 1 if io >= ic else io
+
+
 def two_point_crossover(pop, ic, _cr, rng):
     r"""Two point crossover method.
 
@@ -64,11 +73,9 @@ def two_point_crossover(pop, ic, _cr, rng):
         numpy.ndarray: New genotype.
 
     """
-    io = ic
-    while io != ic:
-        io = rng.integers(len(pop))
+    io = _mate_index(pop, ic, rng)
     r = np.sort(rng.choice(len(pop[ic]), 2))
-    x = pop[ic].x
+    x = pop[ic].x.copy()
     x[r[0]:r[1]] = pop[io].x[r[0]:r[1]]
     return np.asarray(x)
 
@@ -86,10 +93,8 @@ def multi_point_crossover(pop, ic, n, rng):
         numpy.ndarray: New genotype.
 
     """
-    io = ic
-    while io != ic:
-        io = rng.integers(len(pop))
-    r, x = np.sort(rng.choice(len(pop[ic]), 2 * n)), pop[ic].x
+    io = _mate_index(pop, ic, rng)
+    r, x = np.sort(rng.choice(len(pop[ic]), 2 * n)), pop[ic].x.copy()
     for i in range(n):
         x[r[2 * i]:r[2 * i + 1]] = pop[io].x[r[2 * i]:r[2 * i + 1]]
     return np.asarray(x)
@@ -108,9 +113,7 @@ def uniform_crossover(pop, ic, cr, rng):
         numpy.ndarray: New genotype.
 
     """
-    io = ic
-    while io != ic:
-        io = rng.integers(len(pop))
+    io = _mate_index(pop, ic, rng)
     j = rng.integers(len(pop[ic]))
     x = [pop[io][i] if rng.random() < cr or i == j else pop[ic][i] for i in range(len(pop[ic]))]
     return np.asarray(x)
@@ -129,9 +132,7 @@ def crossover_uros(pop, ic, cr, rng):
         numpy.ndarray: New genotype.
 
     """
-    io = ic
-    while io != ic:
-        io = rng.integers(len(pop))
+    io = _mate_index(pop, ic, rng)
     alpha = cr + (1 + 2 * cr) * rng.random(len(pop[ic]))
     x = alpha * pop[ic] + (1 - alpha) * pop[io]
     return x
@@ -359,13 +360,17 @@ class GeneticAlgorithm(Algorithm):
                 5. Additional arguments.
 
         """
-        new_pop = np.empty(self.population_size, dtype=object)
-        for i in range(self.population_size):
-            ind = self.individual_type(x=self.selection(population, i, self.tournament_size, best_x, self.rng), e=False)
-            ind.x = self.crossover(population, i, self.crossover_rate, self.rng)
-            ind.x = self.mutation(population, i, self.mutation_rate, task, self.rng)
+        parents = objects_to_array([
+            self.individual_type(x=self.selection(population, i, self.tournament_size, best_x, self.rng), e=False)
+            for i in range(self.population_size)])
+        offspring = objects_to_array([
+            self.individual_type(x=self.crossover(parents, i, self.crossover_rate, self.rng), e=False)
+            for i in range(self.population_size)])
+        new_pop = objects_to_array([
+            self.individual_type(x=self.mutation(offspring, i, self.mutation_rate, task, self.rng), e=False)
+            for i in range(self.population_size)])
+        for ind in new_pop:
             ind.evaluate(task, rng=self.rng)
-            new_pop[i] = ind
-            if new_pop[i].f < best_fitness:
-                best_x, best_fitness = self.get_best(new_pop[i], new_pop[i].f, best_x, best_fitness)
+            if ind.f < best_fitness:
+                best_x, best_fitness = self.get_best(ind, ind.f, best_x, best_fitness)
         return new_pop, np.asarray([i.f for i in new_pop]), best_x, best_fitness, {}
