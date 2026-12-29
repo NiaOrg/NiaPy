@@ -90,8 +90,25 @@ def reflect(x, lower, upper, **_kwargs):
         numpy.ndarray: Fix solution.
 
     """
-    ir = np.where(x > upper)
-    x[ir] = lower[ir] + x[ir] % (upper[ir] - lower[ir])
-    ir = np.where(x < lower)
-    x[ir] = lower[ir] + x[ir] % (upper[ir] - lower[ir])
+    outside = (x < lower) | (x > upper)
+    fixed = outside & (lower == upper)
+    x[fixed] = lower[fixed]
+
+    # Use Python integers when doubling a width could overflow.
+    moving = outside & ~fixed
+    dtype = np.result_type(x, lower, upper)
+    if np.issubdtype(dtype, np.integer):
+        dtype = object
+    else:
+        dtype = np.result_type(dtype, np.float64)
+    lo = lower[moving].astype(dtype, copy=False)
+    hi = upper[moving].astype(dtype, copy=False)
+    values = x[moving]
+    above = values > hi
+
+    # Measure from the violated bound. Every two widths make a round trip.
+    period = 2 * (hi - lo)
+    distance = np.abs(values - np.where(above, hi, lo)) % period
+    distance = np.minimum(distance, period - distance)
+    x[moving] = np.clip(np.where(above, hi - distance, lo + distance), lo, hi)
     return x

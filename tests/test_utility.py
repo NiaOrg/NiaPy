@@ -167,3 +167,32 @@ class ReflectRepairTestCase(LimitRepairTestCase):
     def setUp(self):
         LimitRepairTestCase.setUp(self)
         self.met = repair.reflect
+
+    def test_reflect_distance_from_each_bound(self):
+        x = np.array([11., -1., 5.5, 2., 4.5, 0., 10.])
+        lower = np.array([0., 0., -5., 3., 0., 0., 0.])
+        upper = np.array([10., 10., 5., 13., 10., 10., 10.])
+        self.assertIs(self.met(x, lower, upper), x)
+        np.testing.assert_array_equal(x, [9., 1., 4.5, 4., 4.5, 0., 10.])
+
+    def test_reflect_across_multiple_widths(self):
+        x = np.array([31, -21, 20, -10, 21, -11])
+        self.met(x, np.zeros_like(x), np.full_like(x, 10))
+        np.testing.assert_array_equal(x, [9, 1, 0, 10, 1, 9])
+
+    def test_reflect_fixed_bounds(self):
+        x = np.array([0., 4., 11.])
+        with np.errstate(invalid='raise', divide='raise'):
+            self.met(x, np.array([2., 2., 0.]), np.array([2., 2., 10.]))
+        np.testing.assert_array_equal(x, [2., 2., 9.])
+
+    def test_reflect_small_overshoot_on_wide_interval(self):
+        x = np.array([-1., 1.])
+        self.met(x, np.array([0., -1e16]), np.array([1e16, 0.]))
+        np.testing.assert_array_equal(x, [1., -1.])
+
+    def test_reflect_large_integer_interval(self):
+        upper = np.array([2**62 + 1], dtype=np.int64)
+        x = upper + 1
+        self.met(x, np.zeros_like(x), upper)
+        np.testing.assert_array_equal(x, upper - 1)
