@@ -5,6 +5,14 @@ from niapy.util.array import full_array, objects_to_array
 from niapy.util.distances import euclidean
 from niapy.util.random import levy_flight
 from niapy.util.repair import limit, limit_inverse, wang, rand, reflect
+from niapy.util.statistics import (
+    FriedmanResult,
+    WilcoxonResult,
+    extract_fitness_table,
+    friedman_test,
+    pairwise_wilcoxon_test,
+    wilcoxon_test,
+)
 
 __all__ = [
     'get_argparser',
@@ -18,5 +26,11 @@ __all__ = [
     'limit_inverse',
     'wang',
     'rand',
-    'reflect'
+    'reflect',
+    'FriedmanResult',
+    'WilcoxonResult',
+    'extract_fitness_table',
+    'friedman_test',
+    'wilcoxon_test',
+    'pairwise_wilcoxon_test',
 ]

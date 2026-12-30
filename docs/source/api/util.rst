@@ -42,3 +42,10 @@
     :members:
     :undoc-members:
     :show-inheritance:
+
+:mod:`niapy.util.statistics`
+----------------------------
+.. automodule:: niapy.util.statistics
+    :members:
+    :undoc-members:
+    :show-inheritance:
