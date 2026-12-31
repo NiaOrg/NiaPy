@@ -1,6 +1,24 @@
 # Changelog
 
 <!-- insertion marker -->
+## [2.8.1](https://github.com/NiaOrg/NiaPy/releases/tag/v2.8.1) - 2026-12-31
+
+[Compare with v2.8.0](https://github.com/NiaOrg/NiaPy/compare/v2.8.0...v2.8.1)
+
+### Fixed
+
+- fix(repair): reflect coordinates by their distance past each bound ([d32139d](https://github.com/NiaOrg/NiaPy/commit/d32139d52c53910611e0692142659f4d159e486d) by loaff123).
+- Fix the acceptance probability of worse solutions in SimulatedAnnealing ([a8f9754](https://github.com/NiaOrg/NiaPy/commit/a8f97543f3b2b845505d99b590d02ecb68e6d538) by Egbertjing).
+- Fix the moves of GlowwormSwarmOptimization ([8cbebf3](https://github.com/NiaOrg/NiaPy/commit/8cbebf348456f24c66676c690a187de40e856680) by juno-kyojin).
+- Fix the butterfly adjusting operator and elitism of MonarchButterflyOptimization ([072f796](https://github.com/NiaOrg/NiaPy/commit/072f7965ce9dc52be4a17acb31e7a2288363fbaa) by juno-kyojin).
+- Fix ModifiedSchwefel and ExpandedGriewankPlusRosenbrock ([d697b71](https://github.com/NiaOrg/NiaPy/commit/d697b7161dd7e72d0777e58e0378bb05b5cbb1d4) by juno-kyojin).
+- Fix the reflection condition in NelderMeadMethod ([6c3eef6](https://github.com/NiaOrg/NiaPy/commit/6c3eef609d1cc1e8bcd7c5f21f4b9c4614f98c89) by Maidul Hasan Masum).
+- Fix r1 in SineCosineAlgorithm always being zero ([c816da7](https://github.com/NiaOrg/NiaPy/commit/c816da7de20ab4c931a18082db6eaeaa80b7eed8) by Egbertjing).
+- Fix the formulas of seven benchmark problems ([4430cde](https://github.com/NiaOrg/NiaPy/commit/4430cde428c43e571c0b5d77110f1121c4e761d0) by levii831).
+- Use selection and crossover in GeneticAlgorithm ([ffdf2ee](https://github.com/NiaOrg/NiaPy/commit/ffdf2ee5d5836b95d5755b769733e2351ad383c7) by Egbertjing).
+- Keep the objective sign when plotting maximization by evaluation ([cdb3527](https://github.com/NiaOrg/NiaPy/commit/cdb3527bf5f36412e88e1d3bb4650245287a5f54) by SleepyBeethoven).
+- Decay r1 in SineCosineAlgorithm when only max_evals is set ([9480d2e](https://github.com/NiaOrg/NiaPy/commit/9480d2ebdeb1c6969d6080daa327ca2656abc6f1) by Egbertjing).
+
 ## [2.8.0](https://github.com/NiaOrg/NiaPy/releases/tag/2.8.0) - 2026-12-17
 
 <small>[Compare with v2.7.1](https://github.com/NiaOrg/NiaPy/compare/v2.7.1...2.8.0)</small>
