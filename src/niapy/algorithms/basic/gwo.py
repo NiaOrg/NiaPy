@@ -120,7 +120,11 @@ class GreyWolfOptimizer(Algorithm):
         delta = params.pop('delta')
         delta_fitness = params.pop('delta_fitness')
 
-        a = 2 - task.evals * (2 / task.max_evals)
+        # Decay a by iteration when there is no evaluation budget.
+        if task.max_evals == np.inf:
+            a = 2 - task.iters * (2 / task.max_iters)
+        else:
+            a = 2 - task.evals * (2 / task.max_evals)
         for i, w in enumerate(population):
             a1, c1 = 2 * a * self.random(task.dimension) - a, 2 * self.random(task.dimension)
             x1 = alpha - a1 * np.fabs(c1 * alpha - w)
