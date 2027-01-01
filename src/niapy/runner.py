@@ -14,6 +14,7 @@ from numpy.random import Generator, SeedSequence, default_rng
 from niapy.algorithms.algorithm import Algorithm
 from niapy.task import Task
 from niapy.util.factory import get_algorithm
+from niapy.util.statistics import extract_fitness_table, friedman_test, pairwise_wilcoxon_test
 
 logging.basicConfig()
 logger = logging.getLogger('niapy.runner.Runner')
@@ -193,3 +194,71 @@ class Runner:
         else:
             raise TypeError('Passed export type %s is not supported! Supported types are: dataframe, json, excel.' % export)
         return self.results
+
+    def evaluate_statistics(
+        self,
+        external_results=None,
+        aggregate="mean",
+        minimize=True,
+        alternative="two-sided",
+        zero_method="wilcox",
+        correction=False,
+        method="auto",
+        p_adjust="holm",
+    ):
+        """Statistically evaluate benchmark results with Friedman and Wilcoxon tests.
+
+        Optionally merges results from external/custom algorithms outside NiaPy
+        before computing the fitness summary table, Friedman rank-sum test
+        (when at least 3 algorithms are compared), and pairwise Wilcoxon
+        signed-rank tests.
+
+        Args:
+            external_results (Optional[Union[dict, pandas.DataFrame]]): External
+                algorithm results in any format accepted by
+                :func:`niapy.util.statistics.extract_fitness_table`.
+            aggregate (Optional[str]): Aggregation over repeated runs per problem
+                (``'mean'``, ``'median'``, ``'min'``, ``'max'``, or ``None``).
+            minimize (bool): Whether smaller fitness values are better (default: ``True``).
+            alternative (str): Alternative hypothesis for Wilcoxon tests.
+            zero_method (str): Zero-difference handling for Wilcoxon tests.
+            correction (bool): Continuity correction for Wilcoxon normal approximation.
+            method (str): P-value computation method for Wilcoxon tests.
+            p_adjust (Optional[str]): Multiple-comparison adjustment for pairwise Wilcoxon
+                tests (``'holm'``, ``'bonferroni'``, or ``None``).
+
+        Returns:
+            dict: Dictionary with keys:
+                * ``'table'`` (:class:`pandas.DataFrame`): Normalized fitness table.
+                * ``'friedman'`` (:class:`~niapy.util.statistics.FriedmanResult` or ``None``):
+                  Friedman test result when ``>= 3`` algorithms and ``>= 2`` observations
+                  are available, otherwise ``None``.
+                * ``'wilcoxon'`` (:class:`pandas.DataFrame`): Pairwise Wilcoxon test table.
+
+        Raises:
+            RuntimeError: If called before :meth:`run` has populated ``self.results``.
+            ValueError: If fewer than 2 algorithms are available or inputs are incompatible.
+
+        """
+        if not self.results:
+            raise RuntimeError("No results available. Call `run()` before evaluating statistics.")
+
+        table = extract_fitness_table(
+            self.results,
+            external_results=external_results,
+            aggregate=aggregate,
+        )
+        friedman = (
+            friedman_test(table, minimize=minimize)
+            if table.shape[1] >= 3 and table.shape[0] >= 2
+            else None
+        )
+        wilcoxon = pairwise_wilcoxon_test(
+            table,
+            alternative=alternative,
+            zero_method=zero_method,
+            correction=correction,
+            method=method,
+            p_adjust=p_adjust,
+        )
+        return {"table": table, "friedman": friedman, "wilcoxon": wilcoxon}
