@@ -283,3 +283,5 @@ class TestProblemFunctions(TestCase):
         """Test the cosine mixture function."""
         fun = get_problem('cosine_mixture', dimension=2, lower=-1, upper=1)
         self.assertAlmostEqual(fun(np.zeros(2)), -0.2)
+        self.assertAlmostEqual(fun(np.array([1.0, -1.0])), 2.2, delta=1e-12)
+        self.assertAlmostEqual(fun(np.array([0.2, 0.0])), 0.04, delta=1e-12)
